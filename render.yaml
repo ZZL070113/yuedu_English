@@ -11,7 +11,7 @@ services:
     autoDeploy: true
     envVars:
       - key: NODE_VERSION
-        value: 22.22.2
+        value: "22"
       # 以下 5 项在 Render 控制台填（sync: false = 不写进仓库）
       - key: DB_HOST
         sync: false
