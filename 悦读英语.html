@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>悦读英语 · 中小学发音与语法学习</title>
+<style>
+  :root{
+    --bg:#f5f8ff; --panel:#ffffff; --ink:#1f2a44; --sub:#5b6b8c;
+    --brand:#3a7afe; --brand-d:#2c5fd6; --accent:#ff8a3d; --accent-d:#ef6f1f;
+    --green:#27ae60; --green-d:#1e8c4c; --soft:#eef3ff; --line:#e2e8f5;
+    --radius:16px; --shadow:0 8px 24px rgba(40,70,140,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",Segoe UI,Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:16px}
+  header.app{background:linear-gradient(120deg,var(--brand),#5e95ff);color:#fff;
+    border-radius:0 0 22px 22px;box-shadow:var(--shadow);position:sticky;top:0;z-index:30}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.5px}
+  .logo .dot{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--brand);
+    display:grid;place-items:center;font-size:18px;font-weight:900}
+  .bar .right{display:flex;align-items:center;gap:10px}
+  .navbtn{background:rgba(255,255,255,.18);color:#fff;border:none;border-radius:10px;
+    padding:8px 14px;font-size:14px;cursor:pointer;font-weight:600;transition:.15s}
+  .navbtn:hover{background:rgba(255,255,255,.3)}
+  .navbtn.primary{background:#fff;color:var(--brand-d)}
+  .who{font-size:13px;opacity:.95}
+
+  .card{background:var(--panel);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:20px;margin:16px 0}
+  .hero{background:linear-gradient(135deg,#eaf1ff,#f7faff);border:1px solid var(--line);
+    padding:26px 22px}
+  .hero h1{font-size:26px;margin-bottom:8px}
+  .hero p{color:var(--sub);max-width:680px}
+  .pill{display:inline-block;background:var(--soft);color:var(--brand-d);border-radius:999px;
+    padding:4px 12px;font-size:13px;font-weight:600;margin:4px 6px 0 0}
+
+  h2.sec{font-size:20px;margin:6px 2px 4px}
+  .hint{color:var(--sub);font-size:14px;margin:2px 2px 14px}
+
+  .grid{display:grid;gap:14px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
+
+  .opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px;
+    cursor:pointer;transition:.15s;position:relative}
+  .opt:hover{border-color:var(--brand);transform:translateY(-2px)}
+  .opt.sel{border-color:var(--brand);background:var(--soft);box-shadow:0 0 0 3px rgba(58,122,254,.18)}
+  .opt .t{font-weight:700;font-size:16px}
+  .opt .d{color:var(--sub);font-size:13px;margin-top:4px}
+  .opt .tag{position:absolute;top:10px;right:10px;font-size:11px;color:var(--brand-d);
+    background:var(--soft);padding:2px 8px;border-radius:8px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;
+    border-radius:12px;padding:13px 22px;font-size:15px;font-weight:700;cursor:pointer;
+    transition:.15s;background:var(--brand);color:#fff}
+  .btn:hover{background:var(--brand-d)}
+  .btn.alt{background:var(--accent);}
+  .btn.alt:hover{background:var(--accent-d)}
+  .btn.ghost{background:#fff;color:var(--brand-d);border:2px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--brand)}
+  .btn.block{width:100%}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{padding:9px 18px;border-radius:11px;background:#fff;border:2px solid var(--line);
+    cursor:pointer;font-weight:600;color:var(--sub)}
+  .tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+  .wordcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;
+    display:flex;flex-direction:column;gap:8px}
+  .wordcard .w{font-size:24px;font-weight:800;letter-spacing:.4px}
+  .wordcard .ipa{color:var(--brand-d);font-size:15px;font-family:"Segoe UI",Consolas,monospace}
+  .wordcard .zh{color:var(--sub);font-size:14px}
+  .wordcard .ex{font-size:13px;color:#7a89a8;background:var(--soft);padding:8px 10px;
+    border-radius:10px}
+  .wbtns{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+  .mini{flex:1;min-width:96px;border:2px solid var(--line);background:#fff;border-radius:10px;
+    padding:9px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .mini:hover{border-color:var(--brand);color:var(--brand-d)}
+  .mini.rec{color:var(--accent-d);border-color:#ffd9bf}
+  .mini.rec.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .mini.playing{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .mini:active{transform:scale(.97)}
+  .player{margin-top:6px;display:none}
+  .player.show{display:block}
+  .recnote{font-size:12px;color:var(--green-d);margin-top:4px;display:none}
+  .recnote.show{display:block}
+
+  .grammar .box{background:var(--soft);border-radius:12px;padding:16px;margin-bottom:14px}
+  .grammar h3{color:var(--brand-d);font-size:17px;margin-bottom:8px}
+  .grammar p{font-size:15px}
+  .grammar .exs{margin-top:10px;padding-left:18px;color:var(--sub);font-size:14px}
+  .quiz{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:10px}
+  .quiz .q{font-weight:700;font-size:16px;margin-bottom:12px}
+  .choice{display:block;width:100%;text-align:left;border:2px solid var(--line);
+    background:#fff;border-radius:11px;padding:12px 14px;margin:8px 0;cursor:pointer;font-size:15px}
+  .choice:hover{border-color:var(--brand)}
+  .choice.correct{border-color:var(--green);background:#eafaf0}
+  .choice.wrong{border-color:#e74c3c;background:#fdecea}
+  .feedback{font-size:14px;margin-top:8px;padding:10px 12px;border-radius:10px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#eafaf0;color:var(--green-d)}
+  .feedback.no{background:#fdecea;color:#c0392b}
+
+  .bread{font-size:13px;color:var(--sub);margin-bottom:10px}
+  .bread b{color:var(--brand-d)}
+
+  .selbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  select.sel{appearance:none;border:2px solid var(--line);border-radius:11px;padding:11px 14px;
+    font-size:15px;background:#fff;color:var(--ink);min-width:150px;font-weight:600;cursor:pointer}
+  select.sel:focus{outline:none;border-color:var(--brand)}
+
+  .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);
+    background:#1f2a44;color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow)}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .modal{position:fixed;inset:0;background:rgba(20,32,60,.5);display:none;align-items:center;
+    justify-content:center;z-index:80;padding:18px}
+  .modal.show{display:flex}
+  .modal .panel{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:24px;box-shadow:var(--shadow)}
+  .modal h3{font-size:19px;margin-bottom:8px}
+  .modal p{color:var(--sub);font-size:14px;margin-bottom:14px}
+  .modal .close{float:right;cursor:pointer;color:var(--sub);font-size:20px;line-height:1}
+
+  .auth{max-width:440px;margin:40px auto}
+  .auth .tabs{justify-content:center}
+  .field{margin:12px 0}
+  .field label{display:block;font-size:13px;color:var(--sub);margin-bottom:6px;font-weight:600}
+  .field input{width:100%;border:2px solid var(--line);border-radius:11px;padding:12px 14px;
+    font-size:15px;background:#fff;color:var(--ink)}
+  .field input:focus{outline:none;border-color:var(--brand)}
+
+  .stat{display:flex;gap:14px;flex-wrap:wrap}
+  .stat .box{flex:1;min-width:140px;background:var(--soft);border-radius:14px;padding:16px}
+  .stat .n{font-size:26px;font-weight:800;color:var(--brand-d)}
+  .stat .n .unit{font-size:14px;color:var(--sub);font-weight:600}
+  .stat .l{font-size:13px;color:var(--sub)}
+  .progress-item{display:flex;justify-content:space-between;align-items:center;
+    border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+  .progress-item .u{font-weight:600}
+  .scorebadge{background:var(--green);color:#fff;font-size:12px;padding:3px 10px;border-radius:8px;font-weight:700}
+  .scorebadge.good{background:var(--green)}
+  .scorebadge.mid{background:#f0a020}
+  .scorebadge.low{background:#e74c3c}
+
+  /* ---------- 首页选择区 ---------- */
+  .pickinfo{margin-top:12px;font-size:14px;color:var(--sub);background:var(--soft);
+    border-radius:10px;padding:10px 14px}
+  .pickinfo b{color:var(--brand-d)}
+  .opt.pathcard{font:inherit;text-align:left;width:100%;display:block}
+  .opt .meta{margin-top:10px;font-size:12px;color:var(--brand-d);background:var(--soft);
+    border-radius:8px;padding:5px 10px;display:inline-block}
+
+  /* ---------- 发音页工具条 ---------- */
+  .pronbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:var(--soft);border-radius:12px;padding:10px 12px;margin-bottom:14px}
+  .pronbar .speed{display:flex;align-items:center;gap:6px}
+  .pronbar .lbl{font-size:13px;color:var(--sub);font-weight:600}
+  .sp{border:2px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;
+    font-size:13px;font-weight:600;cursor:pointer;color:var(--sub);transition:.15s;font-family:inherit}
+  .sp:hover{color:var(--brand-d);border-color:var(--brand)}
+  .sp.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .voicename{font-size:12px;color:var(--sub);margin-left:auto;max-width:100%;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .btn.small{padding:9px 14px;font-size:13px;border-radius:10px}
+  .wordcard.speaking{border-color:var(--brand);box-shadow:0 0 0 3px rgba(58,122,254,.18)}
+
+  /* ---------- 进度页 ---------- */
+  .barwrap{margin-top:16px}
+  .barlabel{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:6px}
+  .pbar{height:10px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .pbar i{display:block;height:100%;border-radius:999px;
+    background:linear-gradient(90deg,var(--brand),#6ba6ff);transition:width .45s ease}
+  .ghead{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;
+    color:var(--brand-d);margin:16px 0 8px}
+  .ghead .cnt{font-size:12px;font-weight:600;color:var(--sub);background:var(--soft);
+    padding:2px 8px;border-radius:8px}
+
+  /* ---------- 语法速查弹窗 ---------- */
+  .modal .panel.wide{max-width:640px;max-height:82vh;overflow:auto}
+  .gramrow{display:grid;grid-template-columns:80px 1fr 1.1fr;gap:8px;align-items:center;
+    border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin:8px 0;
+    cursor:pointer;font-size:14px;transition:.15s}
+  .gramrow:hover{border-color:var(--brand);background:var(--soft)}
+  .gramrow.cur{border-color:var(--brand);background:var(--soft)}
+  .gramrow .no{font-weight:700;color:var(--brand-d);font-size:13px}
+  .gramrow .th{color:var(--ink)}
+  .gramrow .ti{color:var(--sub);font-size:13px;text-align:right}
+  @media(max-width:620px){
+    .gramrow{grid-template-columns:1fr;gap:2px}
+    .gramrow .ti{text-align:left}
+    .voicename{margin-left:0}
+  }
+
+  .empty{text-align:center;color:var(--sub);padding:30px}
+  .hidden{display:none!important}
+
+  /* ================= 学习陪伴 AI · 悦悦 ================= */
+  .ai-fab{position:fixed;right:22px;bottom:22px;width:66px;height:66px;border-radius:50%;
+    background:radial-gradient(circle at 32% 26%,#fff,#e8f1ff);border:2px solid #fff;
+    box-shadow:0 10px 26px rgba(34,78,168,.26);cursor:pointer;z-index:86;padding:0;
+    display:grid;place-items:center;transition:transform .18s ease,box-shadow .18s ease}
+  .ai-fab img{width:58px;height:58px;object-fit:contain;display:block;pointer-events:none}
+  .ai-fab:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 30px rgba(34,78,168,.34)}
+  .ai-fab .dot2{position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;
+    background:#ff5a5a;border:2px solid #fff}
+  .ai-fab.hide{display:none}
+  .ai-tip{position:fixed;right:96px;bottom:32px;background:#fff;border:1px solid var(--line);
+    border-radius:14px 14px 4px 14px;padding:10px 14px;font-size:13px;color:var(--ink);
+    box-shadow:var(--shadow);z-index:86;max-width:230px;line-height:1.5;
+    animation:aiTipIn .3s ease both}
+  .ai-tip b{color:var(--brand-d)}
+  @keyframes aiTipIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+
+  .ai-panel{position:fixed;right:22px;bottom:98px;width:398px;height:min(640px,calc(100vh - 132px));
+    background:#fff;border-radius:20px;box-shadow:0 24px 64px rgba(24,48,104,.26);
+    border:1px solid var(--line);display:none;flex-direction:column;overflow:hidden;z-index:88}
+  .ai-panel.show{display:flex;animation:aiRise .2s ease both}
+  @keyframes aiRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+
+  .ai-head{background:linear-gradient(120deg,var(--brand),#6ba6ff);color:#fff;padding:12px 14px;
+    display:flex;align-items:center;gap:10px;flex:none}
+  .ai-head .av{width:40px;height:40px;border-radius:50%;background:#fff;overflow:hidden;flex:none;
+    box-shadow:0 3px 10px rgba(0,0,0,.12)}
+  .ai-head .av img{width:100%;height:100%;object-fit:contain;display:block}
+  .ai-head .who2{font-weight:800;font-size:15px;line-height:1.2}
+  .ai-head .st{font-size:11.5px;opacity:.9;display:flex;align-items:center;gap:5px;margin-top:2px}
+  .ai-head .st i{width:6px;height:6px;border-radius:50%;background:#b8ffd0;display:inline-block}
+  .ai-head .acts{margin-left:auto;display:flex;gap:6px}
+  .ai-hbtn{background:rgba(255,255,255,.2);border:none;color:#fff;border-radius:9px;
+    padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .ai-hbtn:hover{background:rgba(255,255,255,.34)}
+
+  .ai-strip{display:flex;gap:8px;padding:10px 12px;background:#f4f8ff;border-bottom:1px solid var(--line);flex:none}
+  .ai-strip .it{flex:1;text-align:center;background:#fff;border-radius:10px;padding:6px 4px;
+    border:1px solid #e6eeff}
+  .ai-strip .it b{display:block;font-size:15px;color:var(--brand-d);line-height:1.2}
+  .ai-strip .it span{font-size:11px;color:var(--sub)}
+
+  .ai-body{flex:1;overflow-y:auto;padding:14px 14px 4px;background:linear-gradient(180deg,#f8fbff,#fff);
+    display:flex;flex-direction:column}
+  .ai-msg{display:flex;gap:8px;margin-bottom:12px;align-items:flex-start}
+  .ai-msg.me{flex-direction:row-reverse}
+  .ai-av{width:30px;height:30px;border-radius:50%;background:#eaf2ff;flex:none;overflow:hidden;
+    border:1px solid #dce8ff}
+  .ai-av img{width:100%;height:100%;object-fit:contain;display:block}
+  .ai-bubble{max-width:80%;padding:9px 13px;border-radius:14px;background:#fff;
+    border:1px solid var(--line);font-size:14px;line-height:1.68;color:var(--ink);
+    box-shadow:0 2px 8px rgba(40,70,140,.05);word-break:break-word}
+  .ai-bubble b{color:var(--brand-d)}
+  .ai-msg.me .ai-bubble{background:var(--brand);border-color:var(--brand);color:#fff;
+    border-bottom-right-radius:5px;box-shadow:0 4px 12px rgba(58,122,254,.22)}
+  .ai-msg.me .ai-bubble b{color:#fff}
+  .ai-msg.ai .ai-bubble{border-bottom-left-radius:5px}
+  .ai-meta{display:flex;gap:10px;margin-top:6px;font-size:11.5px;color:var(--sub)}
+  .ai-meta button{background:none;border:none;color:var(--sub);cursor:pointer;font-family:inherit;
+    font-size:11.5px;padding:0}
+  .ai-meta button:hover{color:var(--brand-d)}
+  .enw{border-bottom:1px dashed rgba(58,122,254,.55);cursor:pointer}
+  .ai-msg.me .enw{border-bottom-color:rgba(255,255,255,.65)}
+  .enw:hover{color:var(--accent-d);border-bottom-color:var(--accent)}
+
+  .ai-think{display:flex;gap:4px;padding:4px 2px}
+  .ai-think i{width:6px;height:6px;border-radius:50%;background:var(--brand);opacity:.5;
+    animation:aiDot 1.2s infinite}
+  .ai-think i:nth-child(2){animation-delay:.16s}
+  .ai-think i:nth-child(3){animation-delay:.32s}
+  @keyframes aiDot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+
+  .ai-chips{display:flex;gap:8px;flex-wrap:wrap;padding:2px 14px 12px}
+  .ai-chip{border:1.5px solid #dbe6fb;background:#fff;border-radius:999px;padding:7px 13px;
+    font-size:12.5px;cursor:pointer;color:var(--brand-d);font-weight:600;font-family:inherit}
+  .ai-chip:hover{border-color:var(--brand);background:var(--soft)}
+
+  .ai-empty{text-align:center;padding:14px 10px 6px;margin-top:auto;margin-bottom:auto}
+  .ai-empty img{width:104px;height:104px;object-fit:contain;margin-bottom:6px}
+  .ai-empty p{font-size:13.5px;color:var(--sub);line-height:1.7}
+
+  .ai-input{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line);
+    background:#fff;align-items:flex-end;flex:none}
+  .ai-input textarea{flex:1;border:2px solid var(--line);border-radius:13px;padding:9px 12px;
+    font-size:14px;resize:none;max-height:92px;min-height:42px;font-family:inherit;line-height:1.5;
+    color:var(--ink);background:#fff;outline:none}
+  .ai-input textarea:focus{border-color:var(--brand)}
+  .ai-mic,.ai-send{width:42px;height:42px;border-radius:13px;border:none;cursor:pointer;
+    font-size:17px;display:grid;place-items:center;flex:none;transition:.15s;font-family:inherit}
+  .ai-mic{background:var(--soft);color:var(--brand-d);border:2px solid var(--line)}
+  .ai-mic.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .ai-send{background:var(--brand);color:#fff}
+  .ai-send:hover{background:var(--brand-d)}
+  .ai-send:disabled{opacity:.45;cursor:not-allowed}
+
+  /* 学情报告卡片 */
+  .ai-report{background:#fff;border:1px solid #dfe8fb;border-radius:15px;overflow:hidden;
+    box-shadow:0 6px 18px rgba(40,80,170,.08);margin:2px 0 4px}
+  .rp-head{display:flex;gap:12px;align-items:center;padding:13px 14px;
+    background:linear-gradient(120deg,#eef4ff,#f9fbff);border-bottom:1px solid #e8f0ff}
+  .rp-ring{width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:conic-gradient(var(--brand) calc(var(--p)*1%),#e3ebf9 0);position:relative}
+  .rp-ring::after{content:"";position:absolute;inset:6px;background:#fff;border-radius:50%}
+  .rp-ring span{position:relative;z-index:1;font-weight:800;font-size:17px;color:var(--brand-d);line-height:1}
+  .rp-ring em{position:relative;z-index:1;font-size:9px;color:var(--sub);font-style:normal;
+    display:block;text-align:center;margin-top:1px}
+  .rp-headline{font-weight:700;font-size:14px;line-height:1.45}
+  .rp-level{display:inline-block;margin-top:5px;font-size:11px;font-weight:700;
+    background:var(--brand);color:#fff;border-radius:6px;padding:2px 8px}
+  .rp-sec{padding:11px 14px 2px}
+  .rp-sec h4{font-size:12px;color:var(--sub);font-weight:700;margin-bottom:6px;letter-spacing:.5px}
+  .rp-item{display:flex;gap:7px;font-size:13px;line-height:1.55;margin-bottom:6px}
+  .rp-item .k{flex:none;width:16px;text-align:center}
+  .rp-item .ev{color:var(--sub);font-size:12px}
+  .rp-plan{padding:11px 14px}
+  .rp-plan .row{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:7px}
+  .rp-plan .day{flex:none;background:var(--soft);color:var(--brand-d);border-radius:6px;
+    font-size:11px;font-weight:700;padding:2px 7px;margin-top:1px}
+  .rp-plan .row>span:nth-child(2){flex:1;min-width:0}
+  .rp-plan .min{color:var(--accent-d);font-size:11.5px;font-weight:600;flex:none;padding-top:2px}
+  .rp-focus{padding:0 14px 12px}
+  .rp-focus .box{background:var(--soft);border-radius:10px;padding:9px 11px;font-size:13px}
+  .rp-focus .box b{color:var(--brand-d)}
+  .rp-enc{padding:10px 14px;background:#fffaf3;border-top:1px solid #ffe9d3;
+    font-size:12.5px;color:var(--accent-d);display:flex;gap:6px;align-items:center}
+  .rp-actions{display:flex;gap:8px;padding:0 14px 13px}
+  .rp-actions .btn{padding:9px 12px;font-size:12.5px;border-radius:10px;flex:1}
+
+  @media(max-width:560px){
+    .bar{padding:10px 12px;gap:8px}
+    .logo{font-size:17px}
+    .logo .dot{width:26px;height:26px;font-size:16px;border-radius:8px}
+    .bar .right{gap:6px}
+    .navbtn{padding:7px 9px;font-size:12.5px;border-radius:9px}
+    .who{display:none}
+    .ai-panel{position:fixed;inset:0;width:auto;height:auto;max-height:none;border-radius:0;
+      border:none}
+    .ai-fab{right:14px;bottom:14px;width:58px;height:58px}
+    .ai-fab img{width:50px;height:50px}
+    .ai-tip{right:80px;bottom:22px;max-width:190px}
+    .ai-bubble{max-width:84%}
+    .toast{bottom:96px;max-width:88vw}
+  }
+  @media(max-width:380px){ .ai-strip .it b{font-size:13px} }
+
+</style>
+</head>
+<body>
+
+<header class="app">
+  <div class="bar">
+    <div class="logo"><span class="dot">悦</span> 悦读英语</div>
+    <div class="right" id="topRight"></div>
+  </div>
+</header>
+
+<div class="wrap" id="app"><!-- screens injected here --></div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ===================== 学习陪伴 AI · 悦悦 ===================== -->
+<button class="ai-fab" id="aiFab" title="找悦悦聊聊" onclick="aiToggle()">
+  <img src="assets/ai/face-happy.png" alt="悦悦" />
+  <span class="dot2" id="aiDot" style="display:none"></span>
+</button>
+<div class="ai-tip" id="aiTip" onclick="aiToggle()">
+  我是<b>悦悦</b>，点我看看你的学情、<br>说说今天想练什么～
+</div>
+
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head">
+    <div class="av"><img id="aiHeadAvatar" src="assets/ai/face-happy.png" alt="悦悦" /></div>
+    <div>
+      <div class="who2">悦悦 Yoyo</div>
+      <div class="st"><i></i><span id="aiState">你的学习伙伴 · 在线</span></div>
+    </div>
+    <div class="acts">
+      <button class="ai-hbtn" onclick="aiReport()">📊 学情</button>
+      <button class="ai-hbtn" onclick="aiClear()">清空</button>
+      <button class="ai-hbtn" onclick="aiToggle(false)">✕</button>
+    </div>
+  </div>
+
+  <div class="ai-strip" id="aiStrip">
+    <div class="it"><b>—</b><span>已完成</span></div>
+    <div class="it"><b>—</b><span>平均分</span></div>
+    <div class="it"><b>—</b><span>待加强</span></div>
+  </div>
+
+  <div class="ai-body" id="aiBody"></div>
+
+  <div class="ai-chips" id="aiChips"></div>
+
+  <div class="ai-input">
+    <button class="ai-mic" id="aiMic" title="语音输入" onclick="aiVoice()">🎤</button>
+    <textarea id="aiText" rows="1" placeholder="问悦悦：今天学什么？这句怎么读？"></textarea>
+    <button class="ai-send" id="aiSend" title="发送" onclick="aiSubmit()">➤</button>
+  </div>
+</div>
+
+<!-- Help modal -->
+<div class="modal" id="helpModal">
+  <div class="panel">
+    <span class="close" onclick="closeHelp()">×</span>
+    <h3>使用说明</h3>
+    <p><b>学生 / 家长：</b></p>
+    <p>① 在登录页用昵称注册一个账号（无需真实姓名、手机号）。<br>
+       ② 进入主页后，依次选择「年级 → 教材 → 单元」，点「开始学习」。<br>
+       ③ 在「发音学习」里点 🔊 听标准发音，点 🎤 录音跟读，或用「朗读测评」检查读音。<br>
+       ④ 在「语法学习」里看讲解、做随堂练习，提交后查看得分与解析。<br>
+       ⑤ 进度页会记录你完成的单元和得分。<br>
+       ⑥ 右下角的小鹦鹉「悦悦」会读你的练习记录，帮你做学情检测、安排每天练什么。点它聊天，点「📊 学情」出诊断报告，点消息里的英文单词可以直接听发音。</p>
+    <p><b>老师 / 家长（维护）：</b></p>
+    <p>词表与语法点全部存放在 MySQL 的 <code>EnglishUser</code> 库中（<code>textbooks / units / words / grammars</code> 四张表），页面按需拉取，不再硬编码。要换教材或补单词，直接改数据库或用 Navicat 编辑即可，无需改动页面代码。</p>
+    <button class="btn block" onclick="closeHelp()">我知道了</button>
+  </div>
+</div>
+
+<!-- 本册语法速查 -->
+<div class="modal" id="gramModal">
+  <div class="panel wide">
+    <span class="close" onclick="closeGramList()">×</span>
+    <h3>📋 本册语法点速查</h3>
+    <p>点击任意一行可直接跳到该单元的语法页。</p>
+    <div id="gramList"></div>
+    <button class="btn ghost block" style="margin-top:12px" onclick="closeGramList()">关闭</button>
+  </div>
+</div>
+
+<script>
+/* ===================== 教材数据（存放于 MySQL，前端按需拉取） ===================== */
+/* 词表与语法点已迁入数据库：textbooks / units / words / grammars 四张表。
+   页面不再硬编码内容，换教材、补单词都只需要改数据库。 */
+
+const GRADES = {
+  3:{label:"三年级",phase:"小学"},
+  4:{label:"四年级",phase:"小学"},
+  5:{label:"五年级",phase:"小学"},
+  6:{label:"六年级",phase:"小学"},
+  7:{label:"七年级",phase:"初中"},
+  8:{label:"八年级",phase:"初中"},
+  9:{label:"九年级",phase:"初中"}
+};
+
+let CUR = { textbooks:[], units:[] };
+let CUR_READY = false;
+
+async function loadCurriculum(force){
+  if(CUR_READY && !force) return CUR;
+  const d = await api("/api/curriculum");
+  CUR = { textbooks:d.textbooks||[], units:d.units||[] };
+  CUR_READY = true;
+  return CUR;
+}
+
+function unitsOf(textbook, grade){
+  return CUR.units
+    .filter(u=>u.textbook===textbook && u.grade===Number(grade))
+    .sort((a,b)=> (a.term - b.term) || (a.no - b.no));
+}
+
+function textbookById(id){
+  return CUR.textbooks.find(t=>t.id===id) || CUR.textbooks[0] || {id:id,name:id,org:""};
+}
+
+async function fetchLesson(textbook, grade, no, term){
+  const t = (term === undefined || term === null) ? 0 : term;
+  return api("/api/lesson?textbook="+encodeURIComponent(textbook)+"&grade="+grade+"&term="+t+"&no="+no);
+}
+
+/* 单元显示名：人教版不分册，外研/冀教区分上/下册 */
+function unitLabel(u){
+  const t = u.term===1 ? "上册" : (u.term===2 ? "下册" : "");
+  return (t? t+" " : "") + "U" + u.no + " · " + u.title;
+}
+
+/* 该教材实际有数据的年级（外研/冀教目前只录了三、四年级） */
+function gradesOf(textbook){
+  const set = new Set(CUR.units.filter(u=>u.textbook===textbook).map(u=>u.grade));
+  return Object.keys(GRADES).map(Number).filter(g=>set.has(g));
+}
+
+/* ===================== 状态与后端接口 ===================== */
+/* 登录、注册、进度全部走后端：server/server.js（数据库 EnglishUser.db，Cookie 会话） */
+
+let state = {
+  user: null,
+  sel: { textbook:"pep", grade:3, unit:0 },
+  lastLesson: null
+};
+
+/* 前端始终与 Node 后端同源：localhost、127.0.0.1、局域网 IP 访问都能用 */
+const API_BASE = "";
+
+async function api(path, opts){
+  const o = Object.assign({ credentials:"same-origin", headers:{} }, opts || {});
+  if(o.body !== undefined && typeof o.body !== "string"){
+    o.headers["Content-Type"] = "application/json";
+    o.body = JSON.stringify(o.body);
+  }
+  let res;
+  try{
+    res = await fetch(API_BASE + path, o);
+  }catch(e){
+    throw new Error("无法连接后端服务，请先启动服务器（双击 启动服务器.bat），再用 http://localhost:3000 打开本页");
+  }
+  let data = null;
+  try{ data = await res.json(); }catch(e){}
+  if(!res.ok || (data && data.ok === false)){
+    throw new Error((data && data.message) || ("请求失败（HTTP " + res.status + "）"));
+  }
+  return data || {};
+}
+
+/* 静态文件读取：形象图片等资源由 Node 后端同源托管 */
+
+async function apiMe(){
+  try{ const d = await api("/api/auth/me"); return d.user || null; }
+  catch(e){ return null; }
+}
+
+/* ===================== 工具 ===================== */
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2200); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+/* ===================== 语音引擎（预加载，消除点击延迟） ===================== */
+/* 延迟来源：① 引擎首次初始化 ② 每次重新选音色 ③ utterance 被 GC ④ cancel 排队
+   处理：启动即加载音色、首次交互静音预热、复用音色对象、只在真的在播时才 cancel */
+const TTS = (function(){
+  const synth = window.speechSynthesis;
+  let voice = null;
+  let warmed = false;
+  let inited = false;
+  let lastUtter = null;
+  let rate = 0.88;
+
+  function scoreVoice(v){
+    const name = ((v.name||"") + " " + (v.voiceURI||"")).toLowerCase();
+    const lang = (v.lang||"").toLowerCase();
+    let s;
+    if(lang.startsWith("en-us")) s = 100;
+    else if(lang.startsWith("en-gb")) s = 80;
+    else if(lang.startsWith("en")) s = 60;
+    else return -1;
+    if(/google/.test(name)) s += 30;                  // Chrome 内置，本地合成，最快
+    /* 云端音色（Natural / Online / Neural）音质好但要走网络，首字延迟 300~800ms，
+       这里主动降权，优先选本地引擎，保证点了就出声 */
+    if(/natural|neural|online/.test(name)) s -= 25;
+    if(/zira|aria|jenny|samantha|eva|female/.test(name)) s += 5;
+    return s;
+  }
+
+  function pickVoice(){
+    if(!synth) return;
+    let list = [];
+    try{ list = synth.getVoices() || []; }catch(e){ return; }
+    if(!list.length) return;
+    let best = null, bestScore = -1;
+    for(const v of list){
+      const s = scoreVoice(v);
+      if(s > bestScore){ bestScore = s; best = v; }
+    }
+    if(best && bestScore > 0) voice = best;
+  }
+
+  /* 静音预热：让引擎提前完成初始化，第一次点击就不用等 */
+  function warm(){
+    if(!synth || warmed) return;
+    warmed = true;
+    try{
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0; u.rate = 1; u.pitch = 1;
+      u.lang = voice ? voice.lang : "en-US";
+      if(voice) u.voice = voice;
+      synth.speak(u);
+    }catch(e){}
+  }
+
+  function init(){
+    if(!synth) return;
+    pickVoice();
+    if(inited) return;      // 只绑定一次监听，避免重复渲染时累加
+    inited = true;
+    if(typeof synth.addEventListener === "function"){
+      synth.addEventListener("voiceschanged", pickVoice);
+    }else{
+      synth.onvoiceschanged = pickVoice;
+    }
+    /* 浏览器要求用户手势才能出声：首次点击任意位置时预热一次 */
+    const kick = () => { pickVoice(); warm(); };
+    document.addEventListener("pointerdown", kick, { once:true, passive:true });
+    document.addEventListener("keydown", kick, { once:true });
+  }
+
+  function speak(text, opts){
+    const o = opts || {};
+    if(!synth){ toast("当前浏览器不支持语音播放，请换 Chrome / Edge"); return; }
+    if(!warmed){ pickVoice(); warm(); } else if(!voice){ pickVoice(); }
+    if(synth.paused) synth.resume();                       // 修 Chrome 长时间闲置后卡住
+    if(synth.speaking || synth.pending) synth.cancel();    // 仅在需要打断时取消
+
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang  = voice ? voice.lang : "en-US";
+    if(voice) u.voice = voice;
+    u.rate = o.rate || rate; u.pitch = 1; u.volume = 1;
+    u.onerror = (ev) => {
+      const k = ev && ev.error;
+      if(k === "not-allowed") toast("浏览器拦截了自动播放，请再点一次按钮");
+      else if(k && k !== "interrupted" && k !== "canceled") toast("语音播放失败：" + k);
+      if(o.onend) o.onend();
+    };
+    if(o.onend) u.onend = o.onend;
+    lastUtter = u;                                        // 持有引用，防止被回收导致中途断音
+    synth.speak(u);
+  }
+
+  return {
+    init,
+    speak,
+    stop(){ if(synth) synth.cancel(); },
+    setRate(r){ rate = r; },
+    getRate(){ return rate; },
+    get voiceName(){ return voice ? (voice.name + " / " + voice.lang) : "默认"; }
+  };
+})();
+TTS.init();
+window.addEventListener("beforeunload", () => TTS.stop());
+
+/* 兼容旧调用 */
+function speak(text, opts){ TTS.speak(text, opts); }
+
+/* 按钮点击反馈：立即变蓝，让操作“有响应” */
+function pressFx(btn){
+  if(!btn) return;
+  btn.classList.add("playing");
+  clearTimeout(btn._pt);
+  btn._pt = setTimeout(()=>btn.classList.remove("playing"), 420);
+}
+
+/* ===================== 录音（麦克风复用，避免每次重新申请） ===================== */
+let micStream = null;
+let micPromise = null;
+let micIdleTimer = null;
+let recState = null;
+
+function stopMic(){
+  if(micStream){ try{ micStream.getTracks().forEach(t=>t.stop()); }catch(e){} }
+  micStream = null; micPromise = null;
+}
+
+/* 复用一个音频流：首次申请权限后，后续录音直接开始，省掉 300ms+ 的授权往返 */
+function ensureMic(){
+  if(micStream && micStream.getAudioTracks().some(t=>t.readyState === "live")){
+    return Promise.resolve(micStream);
+  }
+  if(micPromise) return micPromise;
+  micPromise = navigator.mediaDevices
+    .getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true } })
+    .then(stream=>{
+      micStream = stream;
+      stream.getAudioTracks().forEach(t=>{
+        t.addEventListener("ended", ()=>{ micStream = null; micPromise = null; });
+      });
+      return stream;
+    })
+    .catch(err=>{ micPromise = null; throw err; });
+  return micPromise;
+}
+
+/* 闲置 3 分钟自动释放麦克风（不放着一直占用） */
+function touchMicIdle(){
+  clearTimeout(micIdleTimer);
+  micIdleTimer = setTimeout(()=>{ if(!recState) stopMic(); }, 180000);
+}
+
+async function toggleRecord(card, word){
+  const btn = card.querySelector(".mini.rec");
+
+  if(recState && recState.active){
+    try{ recState.rec.stop(); }catch(e){}
+    return;
+  }
+
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast("当前环境不支持录音：请用 http://localhost 或 https 打开");
+    return;
+  }
+
+  /* 立刻给出反馈，别让用户以为没点到 */
+  clearTimeout(btn._pt);
+  btn.classList.add("on");
+  btn.textContent = "🎤 准备中…";
+
+  let stream;
+  try{
+    stream = await ensureMic();
+  }catch(err){
+    btn.classList.remove("on");
+    btn.textContent = "🎤 录音跟读";
+    const name = err && err.name;
+    if(name === "NotAllowedError") toast("麦克风被拒绝：请点地址栏左侧的图标允许麦克风");
+    else if(name === "NotFoundError") toast("未检测到麦克风设备");
+    else toast("无法使用麦克风：" + (err && err.message ? err.message : "请检查权限"));
+    return;
+  }
+
+  const mime = ["audio/webm;codecs=opus","audio/webm","audio/mp4"]
+    .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+
+  const rec = mime ? new MediaRecorder(stream, { mimeType:mime }) : new MediaRecorder(stream);
+  const chunks = [];
+
+  rec.ondataavailable = e => { if(e.data && e.data.size > 0) chunks.push(e.data); };
+
+  rec.onstop = () => {
+    const blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+    const player = card.querySelector(".player");
+    if(player){
+      if(player._url) URL.revokeObjectURL(player._url);
+      player._url = URL.createObjectURL(blob);
+      player.src = player._url;
+      player.classList.add("show");
+    }
+    card.querySelector(".recnote").classList.add("show");
+    recState = null;
+    btn.classList.remove("on");
+    btn.textContent = "🎤 录音跟读";
+    touchMicIdle();          // 不销毁 micStream，下次点立刻能用
+  };
+
+  rec.start();
+  recState = { active:true, rec };
+  btn.textContent = "⏹ 停止并试听";
+  toast("正在录音，读一读 " + word + " 吧～");
+}
+
+
+/* 朗读测评：用语音识别判断读音是否接近（best-effort） */
+function assessReading(card, word){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast("当前浏览器不支持朗读测评（需 Chrome/Edge），可改用「录音跟读」自评"); return; }
+  try{
+    const rec=new SR();
+    rec.lang="en-US"; rec.interimResults=false; rec.maxAlternatives=1;
+    rec.onresult=e=>{
+      const heard=(e.results[0][0].transcript||"").toLowerCase().trim();
+      const target=word.toLowerCase();
+      const note=card.querySelector(".recnote");
+      note.classList.add("show");
+      if(heard.includes(target) || (target.includes(heard) && heard.length>0)){
+        note.style.color="var(--green-d)";
+        note.textContent="✅ 识别到：「"+heard+"」—— 很接近，继续保持！";
+      }else{
+        note.style.color="var(--accent-d)";
+        note.textContent="🎯 识别到：「"+heard+"」—— 再听一遍标准音，跟读练习一下吧";
+      }
+    };
+    rec.onerror=e=>{ toast("识别失败："+ (e.error||"未知错误") +"，可改用录音跟读"); };
+    rec.start();
+    toast("请大声读出："+word);
+  }catch(err){ toast("朗读测评不可用"); }
+}
+
+/* ===================== 渲染：顶栏 ===================== */
+function renderTop(){
+  const r=document.getElementById("topRight");
+  if(state.user){
+    r.innerHTML=`<span class="who">👋 ${esc(state.user.nick)}</span>
+      <button class="navbtn" onclick="goHome()">学习</button>
+      <button class="navbtn" onclick="goProgress()">进度</button>
+      <button class="navbtn" onclick="aiToggle(true)">🐦 悦悦</button>
+      <button class="navbtn" onclick="openHelp()">说明</button>
+      <button class="navbtn primary" onclick="logout()">退出</button>`;
+  }else{
+    r.innerHTML=`<button class="navbtn" onclick="openHelp()">使用说明</button>
+      <button class="navbtn primary" onclick="goAuth()">登录 / 注册</button>`;
+  }
+}
+
+/* ===================== 屏幕：登录 / 注册 ===================== */
+function goAuth(){
+  renderTop();
+  const app=document.getElementById("app");
+  app.innerHTML=`
+  <div class="card auth">
+    <div class="tabs">
+      <div class="tab on" id="tabLogin" onclick="switchAuth('login')">账号登录</div>
+      <div class="tab" id="tabReg" onclick="switchAuth('reg')">注册新账号</div>
+    </div>
+    <div id="authBody"></div>
+  </div>`;
+  switchAuth("login");
+}
+
+function switchAuth(mode){
+  document.getElementById("tabLogin").classList.toggle("on",mode==="login");
+  document.getElementById("tabReg").classList.toggle("on",mode==="reg");
+  const b=document.getElementById("authBody");
+  if(mode==="login"){
+    b.innerHTML=`
+      <div class="field"><label>昵称</label><input id="aNick" placeholder="例如：小明同学" /></div>
+      <div class="field"><label>密码</label><input id="aPwd" type="password" placeholder="请输入密码" /></div>
+      <button class="btn block" onclick="doLogin()">登录</button>`;
+  }else{
+    b.innerHTML=`
+      <div class="field"><label>昵称（2–20 字）</label><input id="aNick" placeholder="给自己起个昵称" /></div>
+      <div class="field"><label>密码（至少 6 位）</label><input id="aPwd" type="password" placeholder="设置密码" /></div>
+      <div class="field"><label>确认密码</label><input id="aPwd2" type="password" placeholder="再次输入密码" /></div>
+      <button class="btn alt block" onclick="doRegister()">注册并开始学习</button>`;
+  }
+}
+
+async function doLogin(){
+  const nick=document.getElementById("aNick").value.trim();
+  const pwd=document.getElementById("aPwd").value;
+  if(!nick||!pwd){ toast("请填写昵称和密码"); return; }
+  if([...nick].length>20){ toast("昵称最长 20 个字符"); return; }
+  const btn=document.querySelector("#authBody .btn");
+  if(btn){ btn.disabled=true; btn.textContent="登录中…"; }
+  try{
+    const d=await api("/api/auth/login",{method:"POST",body:{username:nick,password:pwd}});
+    state.user={id:d.user.id, nick:d.user.nick};
+    toast("登录成功，欢迎回来 "+d.user.nick);
+    goHome();
+  }catch(e){
+    toast(e.message);
+    if(btn){ btn.disabled=false; btn.textContent="登录"; }
+  }
+}
+
+async function doRegister(){
+  const nick=document.getElementById("aNick").value.trim();
+  const pwd=document.getElementById("aPwd").value;
+  const pwd2=document.getElementById("aPwd2").value;
+  if(nick.length<2 || nick.length>20){ toast("昵称需要 2–20 个字符"); return; }
+  if(pwd.length<6){ toast("密码至少 6 位"); return; }
+  if(pwd!==pwd2){ toast("两次密码不一致"); return; }
+  const btn=document.querySelector("#authBody .btn");
+  if(btn){ btn.disabled=true; btn.textContent="注册中…"; }
+  try{
+    const d=await api("/api/auth/register",{method:"POST",body:{username:nick,password:pwd}});
+    state.user={id:d.user.id, nick:d.user.nick};
+    toast("注册成功，开始你的英语之旅吧！");
+    goHome();
+  }catch(e){
+    toast(e.message);
+    if(btn){ btn.disabled=false; btn.textContent="注册并开始学习"; }
+  }
+}
+
+async function logout(){
+  try{ await api("/api/auth/logout",{method:"POST"}); }catch(e){}
+  state.user=null;
+  toast("已退出登录");
+  goAuth();
+}
+
+/* ===================== 屏幕：主页（选择） ===================== */
+async function goHome(){
+  renderTop();
+  const app=document.getElementById("app");
+  app.innerHTML=`<div class="card empty">正在加载教材数据…</div>`;
+
+  try{
+    await loadCurriculum();
+  }catch(e){
+    app.innerHTML=`<div class="card empty">教材加载失败：${esc(e.message)}<br>
+      <button class="btn" style="margin-top:12px" onclick="goHome()">重试</button></div>`;
+    return;
+  }
+  if(!CUR.textbooks.length){
+    app.innerHTML=`<div class="card empty">教材库为空。请先运行 <code>node server/seed.js</code> 灌入数据。</div>`;
+    return;
+  }
+
+  if(!CUR.textbooks.some(t=>t.id===state.sel.textbook)) state.sel.textbook=CUR.textbooks[0].id;
+
+  const gs = gradesOf(state.sel.textbook);
+  if(gs.length && gs.indexOf(state.sel.grade) < 0) state.sel.grade = gs[0];
+
+  const list=unitsOf(state.sel.textbook, state.sel.grade);
+  if(state.sel.unit>=list.length) state.sel.unit=0;
+
+  const gradeOpts=gs.map(g=>`<option value="${g}" ${g===state.sel.grade?"selected":""}>${GRADES[g].phase}·${GRADES[g].label}</option>`).join("");
+  const tbOpts=CUR.textbooks.map(t=>`<option value="${t.id}" ${t.id===state.sel.textbook?"selected":""}>${esc(t.name)}（${esc(t.org||"")}）</option>`).join("");
+  const unitOpts=list.map((u,i)=>`<option value="${i}" ${i===state.sel.unit?"selected":""}>${esc(unitLabel(u))}（${u.wordCount}词）</option>`).join("");
+
+  const cur=list[state.sel.unit]||list[0];
+  const curTb=CUR.textbooks.find(t=>t.id===state.sel.textbook)||{};
+  const totalWords=list.reduce((s,u)=>s+u.wordCount,0);
+
+  app.innerHTML=`
+  <div class="card hero">
+    <h1>👋 ${state.user?esc(state.user.nick)+"，":""}一起把英语读准、学懂！</h1>
+    <p>选好年级、教材和单元，就能进入该单元的<strong>发音练习与语法讲解</strong>。先听标准音、再录音跟读，最后做随堂练习检验掌握情况。</p>
+    <div style="margin-top:12px">
+      <span class="pill">🔊 标准发音</span><span class="pill">🎤 录音跟读</span>
+      <span class="pill">🧠 语法讲解</span><span class="pill">✅ 随堂练习</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">第一步：选择你的学习内容</h2>
+    <div class="hint">${esc(curTb.name||"")}${curTb.note?" · "+esc(curTb.note):""} ｜ 本年级共 ${list.length} 个单元、${totalWords} 个词条</div>
+    <div class="grid g3">
+      <div class="field"><label>① 年级</label><select class="sel" id="selGrade" onchange="onGradeChange()">${gradeOpts}</select></div>
+      <div class="field"><label>② 教材</label><select class="sel" id="selTb" onchange="onTbChange(this.value)">${tbOpts}</select></div>
+      <div class="field"><label>③ 单元</label><select class="sel" id="selUnit" onchange="state.sel.unit=+this.value;refreshPick()">${unitOpts}</select></div>
+    </div>
+    <div class="pickinfo" id="pickInfo">当前选择：<b>${cur?esc(unitLabel(cur)):""}</b>，共 ${cur?cur.wordCount:0} 个词</div>
+    <button class="btn alt block" onclick="startLesson('pron')" style="margin-top:6px">🚀 开始学习该单元</button>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">学习路径</h2>
+    <div class="hint">点任意一块直接进入对应功能，用的就是上面选中的单元。</div>
+    <div class="grid g3">
+      <button class="opt pathcard" onclick="startLesson('pron')">
+        <div class="t">1️⃣ 发音学习</div>
+        <div class="d">听标准发音、看音标、录音跟读、朗读测评</div>
+        <div class="meta">本单元 ${cur?cur.wordCount:0} 个词 · 可调语速 / 整单元连读</div>
+      </button>
+      <button class="opt pathcard" onclick="startLesson('gram')">
+        <div class="t">2️⃣ 语法学习</div>
+        <div class="d">单元语法点讲解 + 例句 + 随堂练习</div>
+        <div class="meta">本册 ${list.length} 个单元 · 附整册速查</div>
+      </button>
+      <button class="opt pathcard" onclick="goProgress()">
+        <div class="t">3️⃣ 进度记录</div>
+        <div class="d">记录已完成单元与练习得分</div>
+        <div class="meta">查看完成度、平均分与薄弱单元</div>
+      </button>
+    </div>
+  </div>`;
+}
+
+/* 切换单元后即时更新提示行，不用重新渲染整页 */
+function refreshPick(){
+  const list=unitsOf(state.sel.textbook, state.sel.grade);
+  const cur=list[state.sel.unit];
+  const el=document.getElementById("pickInfo");
+  if(el && cur) el.innerHTML=`当前选择：<b>${esc(unitLabel(cur))}</b>，共 ${cur.wordCount} 个词`;
+}
+
+function onTbChange(id){
+  state.sel.textbook=id;
+  state.sel.unit=0;
+  goHome();
+}
+
+function onGradeChange(){
+  state.sel.grade=+document.getElementById("selGrade").value;
+  state.sel.unit=0;
+  goHome();
+}
+
+/* ===================== 屏幕：学习（发音 + 语法） ===================== */
+let lessonTab = "pron";
+
+async function startLesson(tab){
+  lessonTab = tab || "pron";
+  const g=state.sel.grade;
+  const tb=textbookById(state.sel.textbook);
+  const list=unitsOf(tb.id, g);
+  if(!list.length){ toast("该年级暂无单元数据"); return; }
+
+  const idx=Math.max(0, Math.min(state.sel.unit, list.length-1));
+  const target=list[idx];
+  const app=document.getElementById("app");
+  app.innerHTML=`<div class="card empty">正在加载《${esc(target.title)}》…</div>`;
+
+  let d;
+  try{
+    d = await fetchLesson(tb.id, g, target.no, target.term);
+  }catch(e){
+    app.innerHTML=`<div class="card empty">单元加载失败：${esc(e.message)}<br>
+      <button class="btn" style="margin-top:12px" onclick="goHome()">返回选择</button></div>`;
+    return;
+  }
+
+  state.lastLesson={
+    g, no:target.no, term:target.term, tb,
+    title:d.unit.title,
+    theme:d.unit.title,
+    words:d.words||[],
+    grammar:d.grammar||null
+  };
+
+  const wordCount=(d.words||[]).length;
+  app.innerHTML=`
+  <div class="card">
+    <div class="bread">当前：<b>${esc(tb.name)}</b> · ${GRADES[g].phase}${GRADES[g].label} · ${esc(unitLabel(target))}</div>
+    <div class="tabs">
+      <div class="tab ${lessonTab==="pron"?"on":""}" onclick="switchStudy('pron')">🔊 发音学习（${wordCount}词）</div>
+      <div class="tab ${lessonTab==="gram"?"on":""}" onclick="switchStudy('gram')">🧠 语法学习</div>
+    </div>
+    <div id="studyBody"></div>
+    <div style="margin-top:14px"><button class="btn ghost" onclick="goHome()">← 返回选择</button></div>
+  </div>`;
+  switchStudy(lessonTab);
+}
+
+function switchStudy(tab){
+  lessonTab = tab;
+  const tabEls=document.querySelectorAll(".tabs .tab");
+  if(tabEls[0]) tabEls[0].classList.toggle("on",tab==="pron");
+  if(tabEls[1]) tabEls[1].classList.toggle("on",tab==="gram");
+  if(tab==="pron") renderPron(); else renderGrammar();
+}
+
+/* ---------- 发音学习 ---------- */
+let seqStop = false;
+
+function renderPron(){
+  const L=state.lastLesson;
+  const words=L.words||[];
+  const body=document.getElementById("studyBody");
+  if(!words.length){ body.innerHTML=`<div class="empty">该单元暂无词条。</div>`; return; }
+
+  const cards=words.map((w,i)=>`
+    <div class="wordcard" id="wc${i}">
+      <div class="w">${esc(w.w)}</div>
+      <div class="ipa">${esc(w.ipa)}</div>
+      <div class="zh">${esc(w.zh)}</div>
+      <div class="ex">${esc(w.ex)}</div>
+      <div class="wbtns">
+        <button class="mini" data-act="word">🔊 听发音</button>
+        <button class="mini" data-act="ex">🔊 听例句</button>
+        <button class="mini rec" data-act="rec">🎤 录音跟读</button>
+        <button class="mini" data-act="assess">🎯 朗读测评</button>
+      </div>
+      <audio class="player" controls></audio>
+      <div class="recnote">💡 录完后可对比标准音，多练几次更准哦。</div>
+    </div>`).join("");
+
+  body.innerHTML=`
+    <div class="pronbar">
+      <div class="speed">
+        <span class="lbl">语速</span>
+        <button class="sp" data-rate="0.6">慢速</button>
+        <button class="sp on" data-rate="0.88">正常</button>
+        <button class="sp" data-rate="1.15">快速</button>
+      </div>
+      <button class="btn small" id="playAll">▶ 整单元连读</button>
+      <button class="btn ghost small" id="stopAll">■ 停止</button>
+      <span class="voicename">音色：${esc(TTS.voiceName)}</span>
+    </div>
+    <div class="grid g3">${cards}</div>`;
+
+  body.querySelectorAll(".sp").forEach(btn=>{
+    btn.onclick=()=>{
+      body.querySelectorAll(".sp").forEach(b=>b.classList.remove("on"));
+      btn.classList.add("on");
+      const r=parseFloat(btn.getAttribute("data-rate"));
+      TTS.setRate(r);
+      toast("语速已切换为 " + btn.textContent + "（" + r + "×）");
+    };
+  });
+
+  document.getElementById("playAll").onclick=()=>playAllWords();
+  document.getElementById("stopAll").onclick=()=>{ seqStop=true; TTS.stop(); toast("已停止"); };
+
+  words.forEach((w,i)=>{
+    const card=document.getElementById("wc"+i);
+    const bWord=card.querySelector('[data-act="word"]');
+    const bEx=card.querySelector('[data-act="ex"]');
+    const bRec=card.querySelector('[data-act="rec"]');
+    const bAssess=card.querySelector('[data-act="assess"]');
+    /* 点击即刻变色，同时发声：引擎已预热，不再等 300~800ms */
+    bWord.onclick=()=>{ pressFx(bWord); speak(w.w); };
+    bEx.onclick=()=>{ pressFx(bEx); speak(w.ex); };
+    bRec.onclick=()=>toggleRecord(card,w.w);
+    bAssess.onclick=()=>{ pressFx(bAssess); assessReading(card,w.w); };
+  });
+  TTS.init();
+}
+
+/* 依次朗读整个单元 */
+function playAllWords(){
+  const words=(state.lastLesson.words||[]);
+  if(!words.length) return;
+  seqStop=false;
+  let i=0;
+  const step=()=>{
+    if(seqStop || i>=words.length){
+      const b=document.getElementById("playAll");
+      if(b) b.textContent="▶ 整单元连读";
+      return;
+    }
+    const w=words[i++];
+    const card=document.getElementById("wc"+(i-1));
+    if(card) card.classList.add("speaking");
+    const b=document.getElementById("playAll");
+    if(b) b.textContent="⏵ 正在读 " + i + "/" + words.length;
+    speak(w.w,{ onend:()=>{
+      if(card) card.classList.remove("speaking");
+      if(!seqStop) setTimeout(step, 220);
+    }});
+  };
+  step();
+}
+
+let currentQuiz=null;
+let quizPicked=-1;
+function renderGrammar(){
+  const L=state.lastLesson;
+  const gram=L.grammar;
+  const body=document.getElementById("studyBody");
+  if(!gram){
+    body.innerHTML=`<div class="empty">该单元暂无语法讲解。</div>`;
+    return;
+  }
+  currentQuiz=gram.quiz;
+  quizPicked=-1;
+  const exs=(gram.examples||[]).map(e=>"<li>"+esc(e)+"</li>").join("");
+  const opts=(gram.quiz.options||[]).map((o,i)=>`<button class="choice" data-i="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join("");
+  body.innerHTML=`
+    <div class="grammar">
+      <div class="box">
+        <h3>📘 语法点：${esc(gram.title)}</h3>
+        <p>${esc(gram.explain)}</p>
+        <ul class="exs">${exs}</ul>
+        <div style="margin-top:12px">
+          <button class="btn ghost small" onclick="openGramList()">📋 查看本册全部语法点</button>
+        </div>
+      </div>
+      <div class="quiz">
+        <div class="q">✍️ 随堂练习：${esc(gram.quiz.q)}</div>
+        ${opts}
+        <div class="feedback" id="quizFb"></div>
+        <button class="btn block" id="quizSubmit" style="margin-top:12px">提交并看解析</button>
+      </div>
+    </div>`;
+  body.querySelectorAll(".choice").forEach(btn=>{
+    btn.onclick=()=>{
+      const i=+btn.getAttribute("data-i");
+      body.querySelectorAll(".choice").forEach(c=>c.classList.remove("correct","wrong"));
+      btn.classList.add(i===currentQuiz.answer?"correct":"wrong");
+      quizPicked=i;
+    };
+  });
+  document.getElementById("quizSubmit").onclick=showQuizExplain;
+}
+
+/* 本册语法速查：列出当前年级所有单元的语法点，点击直接跳过去 */
+async function openGramList(){
+  const g=state.sel.grade;
+  const tb=textbookById(state.sel.textbook);
+  const list=unitsOf(tb.id, g);
+  const modal=document.getElementById("gramModal");
+  const box=document.getElementById("gramList");
+  modal.classList.add("show");
+  box.innerHTML=`<div class="empty">正在加载…</div>`;
+
+  const rows=[];
+  for(const u of list){
+    try{
+      const d=await fetchLesson(tb.id, g, u.no, u.term);
+      rows.push({ u, title:(d.grammar&&d.grammar.title)||"（暂无）" });
+    }catch(e){
+      rows.push({ u, title:"（加载失败）" });
+    }
+  }
+  const cur=state.lastLesson;
+  box.innerHTML=rows.map(r=>`
+    <div class="gramrow ${cur && r.u.no===cur.no && r.u.term===cur.term ?"cur":""}" onclick="jumpUnit(${r.u.term},${r.u.no},'gram')">
+      <span class="no">${r.u.term===1?"上册":(r.u.term===2?"下册":"本册")}</span>
+      <span class="th">U${r.u.no} ${esc(r.u.title)}</span>
+      <span class="ti">${esc(r.title)}</span>
+    </div>`).join("");
+}
+
+function closeGramList(){ document.getElementById("gramModal").classList.remove("show"); }
+
+async function jumpUnit(term, no, tab){
+  closeGramList();
+  const list=unitsOf(state.sel.textbook, state.sel.grade);
+  const idx=list.findIndex(u=>u.no===no && u.term===term);
+  state.sel.unit = idx>=0 ? idx : 0;
+  await startLesson(tab||"pron");
+}
+
+function showQuizExplain(){
+  if(!currentQuiz) return;
+  const answer=currentQuiz.answer, explain=currentQuiz.explain;
+  const fb=document.getElementById("quizFb");
+  const choices=document.querySelectorAll("#studyBody .choice");
+  choices.forEach((c,i)=>{ c.classList.remove("correct","wrong"); if(i===answer) c.classList.add("correct"); });
+  const ok = quizPicked===answer;
+  fb.className="feedback show "+(ok?"ok":"no");
+  fb.innerHTML=(ok?"🎉 回答正确！ ":"💡 正确答案已标绿。 ")+"<b>解析：</b>"+esc(explain);
+  saveLessonProgress(ok?100:60);
+  toast(ok?"太棒了，掌握得不错！":"已记录，复习一下解析会更好～");
+}
+
+async function saveLessonProgress(score){
+  if(!state.user) return;
+  const {g,no,term,tb,theme}=state.lastLesson;
+  try{
+    await api("/api/progress",{method:"POST",body:{
+      unit_key: tb.id+"_"+g+"_"+(term||0)+"_"+no,
+      textbook: tb.name,
+      grade: GRADES[g] ? GRADES[g].label : String(g),
+      theme: theme,
+      score: score
+    }});
+  }catch(e){
+    console.warn("进度保存失败：", e.message);
+  }
+}
+
+/* ===================== 屏幕：进度 ===================== */
+async function goProgress(){
+  renderTop();
+  const app=document.getElementById("app");
+  if(!state.user){
+    app.innerHTML=`<div class="card empty">请先登录后查看学习进度。<br><button class="btn" style="margin-top:12px" onclick="goAuth()">去登录</button></div>`;
+    return;
+  }
+  app.innerHTML=`<div class="card empty">正在加载学习进度…</div>`;
+
+  let items=[], totalUnits=0;
+  try{
+    const [pd] = await Promise.all([api("/api/progress"), loadCurriculum()]);
+    items = pd.items || [];
+    totalUnits = unitsOf(state.sel.textbook, state.sel.grade).length || 6;
+  }catch(e){
+    app.innerHTML=`<div class="card empty">进度加载失败：${esc(e.message)}<br>
+      <button class="btn" style="margin-top:12px" onclick="goProgress()">重试</button></div>`;
+    return;
+  }
+
+  const tb=textbookById(state.sel.textbook);
+  /* 只统计当前教材的进度，避免不同教材混在一起算完成度 */
+  const mine = items.filter(it => String(it.key||"").startsWith(tb.id+"_"));
+  const pool = mine.length ? mine : items;
+
+  if(pool.length===0){
+    app.innerHTML=`<div class="card empty">还没有完成任何单元练习哦～<br>
+      当前选用的是《${esc(tb.name)}》${GRADES[state.sel.grade].label}，共 ${totalUnits} 个单元。
+      <br><button class="btn" style="margin-top:12px" onclick="goHome()">开始学习</button></div>`;
+    return;
+  }
+
+  const avg = Math.round(pool.reduce((s,x)=>s+(Number(x.score)||0),0)/pool.length);
+  const best = pool.reduce((a,b)=> (Number(b.score)||0) > (Number(a.score)||0) ? b : a);
+  const worst = pool.reduce((a,b)=> (Number(b.score)||0) < (Number(a.score)||0) ? b : a);
+  const pct = Math.min(100, Math.round(pool.length / totalUnits * 100));
+
+  /* 按年级分组 */
+  const byGrade = {};
+  pool.forEach(it=>{
+    const g = it.grade || "其他";
+    (byGrade[g] = byGrade[g] || []).push(it);
+  });
+
+  const groups = Object.keys(byGrade).map(g=>{
+    const rows = byGrade[g].slice().reverse().map(it=>`
+      <div class="progress-item">
+        <div>
+          <div class="u">${esc(it.textbook)} · ${esc(it.theme)}</div>
+          <div style="font-size:12px;color:var(--sub)">更新于 ${esc(it.date)}</div>
+        </div>
+        <span class="scorebadge ${Number(it.score)>=80?"good":(Number(it.score)>=60?"mid":"low")}">${it.score} 分</span>
+      </div>`).join("");
+    return `<div class="ghead">${esc(g)} <span class="cnt">${byGrade[g].length} 个单元</span></div>${rows}`;
+  }).join("");
+
+  app.innerHTML=`
+  <div class="card">
+    <h2 class="sec">我的学习进度 · ${esc(tb.name)}</h2>
+    <div class="stat">
+      <div class="box"><div class="n">${pool.length}<span class="unit">/${totalUnits}</span></div><div class="l">已完成单元</div></div>
+      <div class="box"><div class="n">${avg}</div><div class="l">平均得分</div></div>
+      <div class="box"><div class="n">${best.score}</div><div class="l">最高分 · ${esc(best.theme||"")}</div></div>
+      <div class="box"><div class="n">${worst.score}</div><div class="l">待加强 · ${esc(worst.theme||"")}</div></div>
+    </div>
+
+    <div class="barwrap">
+      <div class="barlabel"><span>本年级完成度</span><b>${pct}%</b></div>
+      <div class="pbar"><i style="width:${pct}%"></i></div>
+    </div>
+
+    <div style="margin-top:18px">${groups}</div>
+
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" onclick="goHome()">继续学习</button>
+      <button class="btn ghost" onclick="goProgress()">刷新数据</button>
+    </div>
+  </div>`;
+}
+
+/* ===================== 说明弹窗 ===================== */
+function openHelp(){ document.getElementById("helpModal").classList.add("show"); }
+function closeHelp(){ document.getElementById("helpModal").classList.remove("show"); }
+
+/* ===================== 学习陪伴 AI · 悦悦 ===================== */
+/* 形象：定稿的 Q 版小鹦鹉（戴麦克风耳机），素材由 server/tools/cut-mascot.py 从
+   物料-基础姿态-修正版.png / 物料-表情集.png 裁出，透明底 256x256。 */
+const AI_IMG = {
+  happy:"assets/ai/face-happy.png",
+  think:"assets/ai/face-think.png",
+  wow:"assets/ai/face-wow.png",
+  yay:"assets/ai/face-yay.png",
+  sad:"assets/ai/face-sad.png",
+  thumb:"assets/ai/face-thumb.png",
+  wave:"assets/ai/pose-wave.png"
+};
+
+const AIState = {
+  open:false, busy:false, ready:false, rec:null, study:null, owner:null, tipShown:false
+};
+
+function aiEl(id){ return document.getElementById(id); }
+
+/* ---------- 打开 / 关闭 ---------- */
+function aiToggle(force){
+  const panel = aiEl("aiPanel");
+  const next = (force === undefined) ? !AIState.open : !!force;
+  AIState.open = next;
+  panel.classList.toggle("show", next);
+  aiEl("aiDot").style.display = "none";
+  aiHideTip();
+  if(!next) return;
+
+  const uid = state.user ? state.user.id : null;
+  if(AIState.owner !== uid){          // 换账号或首次打开，重置对话
+    AIState.owner = uid;
+    AIState.ready = false;
+    aiEl("aiBody").innerHTML = "";
+  }
+  aiBoot();
+}
+
+function aiHideTip(){
+  const tip = aiEl("aiTip");
+  if(tip){ tip.style.display = "none"; }
+  try{ localStorage.setItem("aiTipSeen", "1"); }catch(e){}
+}
+
+function aiBoot(){
+  aiRenderChips();
+  aiBindInput();
+  if(!state.user){
+    document.querySelector(".ai-input").style.display = "none";
+    aiEl("aiChips").style.display = "none";
+    aiEl("aiStrip").style.display = "none";
+    aiWelcome("login");
+    aiEl("aiState").textContent = "等你登录";
+    return;
+  }
+  document.querySelector(".ai-input").style.display = "";
+  aiEl("aiChips").style.display = "";
+  aiEl("aiStrip").style.display = "";
+  aiRefreshStudy();
+  if(AIState.ready) return;
+  AIState.ready = true;
+  aiLoadHistory();
+}
+
+/* ---------- 输入区 ---------- */
+function aiBindInput(){
+  const t = aiEl("aiText");
+  if(t._bound) return;
+  t._bound = true;
+  t.addEventListener("input", () => {
+    t.style.height = "auto";
+    t.style.height = Math.min(92, t.scrollHeight) + "px";
+  });
+  t.addEventListener("keydown", (e) => {
+    if(e.key === "Enter" && !e.shiftKey && !e.isComposing){
+      e.preventDefault();
+      aiSubmit();
+    }
+  });
+}
+
+function aiRenderChips(){
+  const chips = [
+    ["今天学什么", "我今天该学什么？"],
+    ["看看我的弱项", "帮我分析一下我最薄弱的单元"],
+    ["出三道题", "根据我学过的内容，出三道小练习考考我"],
+    ["练发音", "怎么把 th 的音发准？"]
+  ];
+  aiEl("aiChips").innerHTML = chips.map(c =>
+    `<button class="ai-chip" onclick="aiQuick(this)" data-q="${esc(c[1])}">${esc(c[0])}</button>`
+  ).join("");
+}
+
+function aiQuick(btn){
+  const q = btn.getAttribute("data-q");
+  aiEl("aiText").value = q;
+  aiSubmit();
+}
+
+function aiSubmit(){
+  if(AIState.busy) return;
+  if(!state.user){ toast("先登录，悦悦才能陪你学"); return; }
+  const t = aiEl("aiText");
+  const text = t.value.trim();
+  if(!text) return;
+  t.value = "";
+  t.style.height = "auto";
+  aiSend(text);
+}
+
+/* ---------- 渲染基础件 ---------- */
+function aiMd(s){
+  let h = esc(s || "");
+  h = h.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+  h = h.replace(/`([^`\n]+)`/g, "<b>$1</b>");
+  h = h.replace(/\n/g, "<br>");
+  return h;
+}
+
+function aiNewMsg(role, avatar, html){
+  const body = aiEl("aiBody");
+  const wrap = document.createElement("div");
+  wrap.className = "ai-msg " + (role === "me" ? "me" : "ai");
+  const av = role === "me" ? "" : `<div class="ai-av"><img src="${avatar || AI_IMG.happy}" alt=""></div>`;
+  wrap.innerHTML = av + `<div class="ai-bubble">${html || ""}</div>`;
+  body.appendChild(wrap);
+  aiScroll(true);
+  return { wrap, bubble: wrap.querySelector(".ai-bubble") };
+}
+
+function aiScroll(force){
+  const b = aiEl("aiBody");
+  if(!b) return;
+  const near = b.scrollHeight - b.scrollTop - b.clientHeight < 140;
+  if(force || near) b.scrollTop = b.scrollHeight;
+}
+
+/* 把英文单词变成可点即读的小标签 */
+function aiBindWords(root){
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const txt = node.nodeValue;
+    if(!/[A-Za-z]{2,}/.test(txt)) return;
+    if(node.parentElement && node.parentElement.closest(".enw")) return;
+    const frag = document.createDocumentFragment();
+    const re = /[A-Za-z][A-Za-z'’\-]{1,}/g;
+    let last = 0, m;
+    while((m = re.exec(txt))){
+      if(m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+      const s = document.createElement("span");
+      s.className = "enw";
+      s.textContent = m[0];
+      frag.appendChild(s);
+      last = m.index + m[0].length;
+    }
+    if(last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+
+/* 全局：点英文单词即读 */
+document.addEventListener("click", (e) => {
+  const el = e.target;
+  if(el && el.classList && el.classList.contains("enw")){
+    e.stopPropagation();
+    speak(el.textContent.replace(/[’']/g, "'"));
+  }
+});
+
+/* ---------- 欢迎 / 空状态 ---------- */
+function aiWelcome(mode){
+  const body = aiEl("aiBody");
+  if(!state.user){
+    body.innerHTML = `<div class="ai-empty">
+      <img src="${AI_IMG.wave}" alt="">
+      <p>我是悦悦，你的学习伙伴。<br>登录后我能看到你的学习记录，<br>帮你做学情检测、安排今天练什么。</p>
+      <button class="btn small" style="margin-top:10px" onclick="aiToggle(false);goAuth()">去登录</button>
+    </div>`;
+    return;
+  }
+  const s = AIState.study;
+  const line = !s ? "正在同步你的学习记录…"
+    : (s.hasData
+      ? `你在《${esc(s.textbookName)}》${esc(s.gradeLabel)}已经完成 <b>${s.done}</b> 个单元，平均 <b>${s.avg}</b> 分。`
+      : `你在《${esc(s.textbookName)}》${esc(s.gradeLabel)}还没有练习记录，我们从第一个单元开始吧。`);
+  body.innerHTML = `<div class="ai-empty">
+    <img src="${AI_IMG.wave}" alt="">
+    <p>我是悦悦，会听你读、陪你练。<br>${line}<br>想先听哪一段？</p>
+  </div>`;
+}
+
+/* ---------- 学情条 ---------- */
+function aiRefreshStudy(){
+  const { scope } = aiContext();
+  api("/api/ai/study", { method:"POST", body:{ scope } })
+    .then(d => {
+      AIState.study = d.study;
+      aiPaintStrip(d.study);
+      if(!aiEl("aiBody").childElementCount) aiWelcome();
+    })
+    .catch(() => {});
+}
+
+function aiPaintStrip(s){
+  const w0 = Array.isArray(s.weak) ? s.weak[0] : (s.weak || null);
+  aiEl("aiStrip").innerHTML = [
+    { v: s.hasData ? s.done + (s.total ? "/" + s.total : "") : "0", l:"已完成" },
+    { v: s.hasData ? s.avg : "—", l:"平均分" },
+    { v: s.hasData ? (w0 ? w0.score + "分" : "—") : "—", l:"最低分" }
+  ].map(it => `<div class="it"><b>${esc(it.v)}</b><span>${esc(it.l)}</span></div>`).join("");
+}
+
+/* ---------- 上下文 ---------- */
+function aiContext(){
+  const scope = { textbook: state.sel.textbook, grade: state.sel.grade };
+  let context = null;
+  const L = state.lastLesson;
+  if(L && L.tb){
+    /* 教材正文是站点静态文件，Function 读不到，词表与语法由页面带上 */
+    context = {
+      textbook: L.tb.id, grade: L.g, term: L.term, no: L.no,
+      words: (L.words||[]).slice(0, 20).map(w=>({w:w.w,ipa:w.ipa,zh:w.zh})),
+      grammar: L.grammar ? { title: L.grammar.title, explain: L.grammar.explain } : null
+    };
+  }
+  return { scope, context };
+}
+
+/* ---------- 历史记录 ---------- */
+async function aiLoadHistory(){
+  try{
+    const d = await api("/api/ai/history");
+    const msgs = d.messages || [];
+    if(!msgs.length){ aiWelcome(); return; }
+    aiEl("aiBody").innerHTML = "";
+    msgs.forEach(m => {
+      const { bubble } = aiNewMsg(m.role === "user" ? "me" : "ai",
+        m.role === "user" ? "" : AI_IMG.happy, aiMd(m.content));
+      if(m.role !== "user") aiBindWords(bubble);
+    });
+    aiScroll(true);
+  }catch(e){
+    aiWelcome();
+  }
+}
+
+/* ---------- 发送 & 流式接收 ---------- */
+async function aiSend(text){
+  AIState.busy = true;
+  aiEl("aiSend").disabled = true;
+  aiEl("aiState").textContent = "正在想…";
+
+  aiNewMsg("me", "", esc(text));
+
+  const { bubble } = aiNewMsg("ai", AI_IMG.think,
+    `<div class="ai-think"><i></i><i></i><i></i></div>`);
+
+  let acc = "";
+  let dirty = false, raf = 0;
+  const paint = () => { bubble.innerHTML = aiMd(acc); aiScroll(); };
+
+  try{
+    const { scope, context } = aiContext();
+    const res = await fetch(API_BASE + "/api/ai/chat", {
+      method:"POST",
+      credentials:"same-origin",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify({ message:text, scope, context })
+    });
+
+    if(!res.ok || !res.body){
+      let msg = "悦悦连不上服务器";
+      try{ const j = await res.json(); msg = j.message || msg; }catch(e){}
+      throw new Error(msg);
+    }
+
+    const reader = res.body.getReader();
+    const dec = new TextDecoder("utf-8");
+    let buf = "";
+    let first = true;
+
+    while(true){
+      const { value, done } = await reader.read();
+      if(done) break;
+      buf += dec.decode(value, { stream:true });
+      let i;
+      while((i = buf.indexOf("\n\n")) >= 0){
+        const chunk = buf.slice(0, i);
+        buf = buf.slice(i + 2);
+        const line = chunk.split("\n").find(l => l.startsWith("data:"));
+        if(!line) continue;
+        let j;
+        try{ j = JSON.parse(line.slice(5).trim()); }catch(e){ continue; }
+        if(j.type === "delta"){
+          if(first){ first = false; bubble.innerHTML = ""; }
+          acc += j.text;
+          dirty = true;
+          if(!raf) raf = requestAnimationFrame(() => { raf = 0; if(dirty){ dirty = false; paint(); } });
+        }else if(j.type === "error"){
+          throw new Error(j.message || "生成失败");
+        }else if(j.type === "meta" && j.study){
+          AIState.study = j.study;
+          aiPaintStrip(j.study);
+        }
+      }
+    }
+
+    if(!acc) throw new Error("悦悦没有收到回复，请再试一次");
+    bubble.innerHTML = aiMd(acc);
+    aiBindWords(bubble);
+    aiAddTools(bubble, acc);
+
+    const av = bubble.parentElement.querySelector(".ai-av img");
+    if(av) av.src = AI_IMG.happy;
+    aiEl("aiState").textContent = "你的学习伙伴 · 在线";
+  }catch(err){
+    bubble.innerHTML = `<span style="color:#c0392b">${esc(err.message || "出错了")}</span><br>
+      可以点右上角「📊 学情」重新检测，或稍后再问我一次。`;
+    const av = bubble.parentElement.querySelector(".ai-av img");
+    if(av) av.src = AI_IMG.sad;
+    aiEl("aiState").textContent = "有点小故障";
+  }finally{
+    AIState.busy = false;
+    aiEl("aiSend").disabled = false;
+    aiScroll();
+  }
+}
+
+function aiAddTools(bubble, text){
+  const bar = document.createElement("div");
+  bar.className = "ai-meta";
+  bar.innerHTML = `<button>🔊 朗读这段</button>`;
+  bar.querySelector("button").onclick = () => speak(text.replace(/\*\*/g, "").replace(/[#`]/g, ""));
+  bubble.appendChild(bar);
+}
+
+/* ---------- 学情检测报告 ---------- */
+async function aiReport(){
+  if(!state.user){ toast("先登录才能做学情检测"); return; }
+  if(AIState.busy){ toast("悦悦正在回复，稍等一下"); return; }
+  AIState.busy = true;
+  aiEl("aiState").textContent = "正在做学情检测…";
+
+  const holder = aiNewMsg("ai", AI_IMG.think,
+    `<div class="ai-think"><i></i><i></i><i></i></div>
+     <div style="font-size:12px;color:var(--sub);margin-top:4px">读取你的练习记录并分析…</div>`);
+
+  try{
+    const { scope, context } = aiContext();
+    const d = await api("/api/ai/report", { method:"POST", body:{ scope, context } });
+    holder.bubble.innerHTML = aiRenderReport(d.report, d.study);
+    holder.wrap.querySelector(".ai-av img").src = AI_IMG.yay;
+    if(d.study) { AIState.study = d.study; aiPaintStrip(d.study); }
+    aiScroll(true);
+  }catch(e){
+    holder.bubble.innerHTML = `<span style="color:#c0392b">学情检测失败：${esc(e.message)}</span>`;
+    holder.wrap.querySelector(".ai-av img").src = AI_IMG.sad;
+  }finally{
+    AIState.busy = false;
+    aiEl("aiState").textContent = "你的学习伙伴 · 在线";
+  }
+}
+
+function aiRenderReport(rep, study){
+  const p = Math.max(0, Math.min(100, rep.mastery || 0));
+  const sec = (title, list, cls) => !list || !list.length ? "" : `
+    <div class="rp-sec">
+      <h4>${title}</h4>
+      ${list.map(x => `<div class="rp-item"><span class="k">${cls}</span>
+        <span><b>${esc(x.text)}</b>${x.evidence ? `<br><span class="ev">${esc(x.evidence)}</span>` : ""}</span></div>`).join("")}
+    </div>`;
+
+  let weakBtn = "";
+  const w = study && study.weak && study.weak[0];
+  if(w && w.key){
+    const parts = String(w.key).split("_");
+    const term = Number(parts[2]) || 0, no = Number(parts[3]);
+    if(no) weakBtn = `<button class="btn alt" onclick="aiJump(${term},${no},'pron')">去补最弱的 U${no}</button>`;
+  }
+
+  return `<div class="ai-report">
+    <div class="rp-head">
+      <div class="rp-ring" style="--p:${p}"><span>${p}<em>掌握度</em></span></div>
+      <div>
+        <div class="rp-headline">${esc(rep.headline)}</div>
+        <span class="rp-level">${esc(rep.level)}</span>
+      </div>
+    </div>
+    ${sec("做得好的", rep.strengths, "✓")}
+    ${sec("要补的", rep.gaps, "!")}
+    <div class="rp-focus">
+      <h4 style="font-size:12px;color:var(--sub);font-weight:700;margin-bottom:6px">下一站</h4>
+      <div class="box"><b>${esc(rep.nextStep.title)}</b><br>
+        <span style="color:var(--sub);font-size:12.5px">${esc(rep.nextStep.why)}</span></div>
+    </div>
+    <div class="rp-plan">
+      <h4 style="font-size:12px;color:var(--sub);font-weight:700;margin-bottom:8px">三步走</h4>
+      ${rep.plan.map(x => `<div class="row">
+        <span class="day">${esc(x.day)}</span>
+        <span style="flex:1">${esc(x.task)}</span>
+        <span class="min">${x.minutes} 分钟</span>
+      </div>`).join("")}
+    </div>
+    <div class="rp-enc">🐦 ${esc(rep.encourage)}</div>
+    <div class="rp-actions">
+      ${weakBtn}
+      <button class="btn ghost" onclick="aiReport()">再测一次</button>
+    </div>
+  </div>`;
+}
+
+function aiJump(term, no, tab){
+  aiToggle(false);
+  if(!state.lastLesson && !unitsOf(state.sel.textbook, state.sel.grade).length){
+    goHome(); return;
+  }
+  jumpUnit(term, no, tab || "pron");
+}
+
+/* ---------- 清空 ---------- */
+async function aiClear(){
+  if(!state.user) return;
+  try{
+    await api("/api/ai/reset", { method:"POST" });
+    aiEl("aiBody").innerHTML = "";
+    aiWelcome();
+    toast("对话已清空");
+  }catch(e){ toast(e.message); }
+}
+
+/* ---------- 语音输入 ---------- */
+function aiVoice(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ toast("当前浏览器不支持语音输入（需 Chrome / Edge）"); return; }
+  const btn = aiEl("aiMic");
+  if(AIState.rec){ try{ AIState.rec.stop(); }catch(e){} return; }
+
+  const rec = new SR();
+  rec.lang = "zh-CN";
+  rec.interimResults = true;
+  rec.continuous = false;
+  AIState.rec = rec;
+  btn.classList.add("on");
+  btn.textContent = "⏹";
+
+  rec.onresult = (e) => {
+    let t = "";
+    for(let i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript;
+    aiEl("aiText").value = t;
+  };
+  rec.onerror = () => { toast("没听清，再点一次试试"); };
+  rec.onend = () => {
+    btn.classList.remove("on");
+    btn.textContent = "🎤";
+    AIState.rec = null;
+    if(aiEl("aiText").value.trim()) aiSubmit();
+  };
+  try{ rec.start(); toast("请说，悦悦在听…"); }
+  catch(e){ btn.classList.remove("on"); btn.textContent = "🎤"; AIState.rec = null; }
+}
+
+/* 首次进入的提示气泡 */
+(function aiTipInit(){
+  let seen = false;
+  try{ seen = localStorage.getItem("aiTipSeen") === "1"; }catch(e){}
+  if(seen) { aiEl("aiTip").style.display = "none"; return; }
+  setTimeout(() => {
+    if(!AIState.open){
+      aiEl("aiDot").style.display = "";
+      setTimeout(() => { if(!AIState.open) aiHideTip(); }, 9000);
+    }
+  }, 2600);
+})();
+
+/* ===================== 启动 ===================== */
+async function boot(){
+  if(location.protocol==="file:"){
+    goAuth();
+    setTimeout(()=>toast("请先启动后端：双击 启动服务器.bat，再访问 http://localhost:3000"),400);
+    return;
+  }
+  state.user = await apiMe();
+  if(state.user){ goHome(); } else { goAuth(); }
+}
+boot();
+</script>
+
+</body>
+</html>

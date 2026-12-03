@@ -1,0 +1,24 @@
+{
+  "name": "english-user-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "悦读英语登录后端（Node 原生 http + MySQL，启动时自动创建 EnglishUser 数据库）",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "test": "node server/smoke-test.js",
+    "test:ui": "node server/ui-test.js",
+    "test:ai": "node server/ai-ui-test.js",
+    "seed": "node server/seed/build.js && node server/seed.js",
+    "seed:force": "node server/seed.js --force",
+    "db:check": "node server/tools/db-check.js",
+    "db:migrate": "node server/tools/db-migrate.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "mysql2": "^3.26.0"
+  }
+}
