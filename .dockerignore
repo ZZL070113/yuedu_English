@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.workbuddy
+*.miora
+悦读英语-Q版吉祥物_assets
+server/tools
+render.yaml
+README.md
