@@ -692,6 +692,10 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/lesson' && method === 'GET')
       return handleLesson(req, res, url.searchParams);
 
+    /* 语音合成：手机浏览器没有英文音色时，前端改播这里返回的 MP3 */
+    if (pathname === '/api/tts' && method === 'GET')
+      return require('./tts').handleTts(req, res, url.searchParams);
+
     if (pathname === '/api/auth/register' && method === 'POST')
       return handleRegister(req, res, await readBody(req));
 

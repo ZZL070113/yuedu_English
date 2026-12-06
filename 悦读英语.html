@@ -536,6 +536,12 @@ const TTS = (function(){
   let lastUtter = null;
   let rate = 0.88;
 
+  /* 手机端一律走服务端 MP3：国内手机浏览器要么没有英文音色，
+     要么 speechSynthesis 存在但静默失败（微信 / UC / 夸克常见） */
+  const isMobile = /Android|iPhone|iPad|iPod|HarmonyOS|Mobile/i.test(navigator.userAgent || "");
+  let audioEl = null;
+  let audioTimer = null;
+
   function scoreVoice(v){
     const name = ((v.name||"") + " " + (v.voiceURI||"")).toLowerCase();
     const lang = (v.lang||"").toLowerCase();
@@ -594,10 +600,39 @@ const TTS = (function(){
     document.addEventListener("keydown", kick, { once:true });
   }
 
+  /* 服务端语音：GET /api/tts 返回 MP3，任何浏览器都能播 */
+  function speakAudio(text, o){
+    const opt = o || {};
+    const src = "/api/tts?w=" + encodeURIComponent(String(text).slice(0, 300));
+    if(!audioEl){ audioEl = new Audio(); audioEl.preload = "auto"; }
+
+    let done = false;
+    const finish = () => {
+      if(done) return;
+      done = true;
+      clearTimeout(audioTimer);
+      if(opt.onend) opt.onend();
+    };
+
+    clearTimeout(audioTimer);
+    try{ audioEl.pause(); audioEl.currentTime = 0; }catch(e){}
+    audioEl.onended = finish;
+    audioEl.onerror = () => { toast("语音加载失败，请检查网络"); finish(); };
+    audioEl.src = src;
+
+    const p = audioEl.play();
+    if(p && typeof p.catch === "function"){
+      p.catch(() => { toast("浏览器拦截了播放，请再点一次"); finish(); });
+    }
+    /* 兜底：15 秒仍未播完就释放回调，避免连读流程被挂住 */
+    audioTimer = setTimeout(finish, 15000);
+  }
+
   function speak(text, opts){
     const o = opts || {};
-    if(!synth){ toast("当前浏览器不支持语音播放，请换 Chrome / Edge"); return; }
+    if(isMobile || !synth) return speakAudio(text, o);
     if(!warmed){ pickVoice(); warm(); } else if(!voice){ pickVoice(); }
+    if(!voice) return speakAudio(text, o);                  // 没有英文音色 → 交给服务端
     if(synth.paused) synth.resume();                       // 修 Chrome 长时间闲置后卡住
     if(synth.speaking || synth.pending) synth.cancel();    // 仅在需要打断时取消
 
@@ -619,7 +654,11 @@ const TTS = (function(){
   return {
     init,
     speak,
-    stop(){ if(synth) synth.cancel(); },
+    stop(){
+      if(synth) synth.cancel();
+      if(audioEl){ try{ audioEl.pause(); audioEl.currentTime = 0; }catch(e){} }
+      clearTimeout(audioTimer);
+    },
     setRate(r){ rate = r; },
     getRate(){ return rate; },
     get voiceName(){ return voice ? (voice.name + " / " + voice.lang) : "默认"; }
