@@ -17,3 +17,6 @@ server/config.local.js
 Thumbs.db
 .idea/
 .vscode/
+
+# 测试脚本产物
+_ui.txt
