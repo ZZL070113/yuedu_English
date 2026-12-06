@@ -59,6 +59,22 @@ npm run db:migrate -- --dry-run   # 只统计不写入
 - 只搬 `users / sessions / progress / login_logs / ai_messages` 五张表，教材表由 seed 启动时重建。
 - **保留原始 id**，外键不会断；中文昵称、密码哈希原样搬。
 - 可重复执行，按主键覆盖，不会产生重复用户。
+
+**注意时区**：本地 MySQL 的 `DATETIME` 存的是本地时间，托管库（TiDB）的 `NOW()` 是 UTC。直接迁移会让新老数据的时区混在一起（新数据看起来慢 8 小时）。迁移后请执行一次统一：
+
+```sql
+UPDATE users      SET created_at = DATE_SUB(created_at, INTERVAL 8 HOUR) WHERE created_at < '<迁移完成时刻>';
+UPDATE login_logs SET created_at = DATE_SUB(created_at, INTERVAL 8 HOUR) WHERE created_at < '<迁移完成时刻>';
+```
+
+### 4. 查看线上用户
+
+```bash
+npm run db:users             # 线上（读 .env.remote）
+npm run db:users -- --local  # 本地开发库（读 .env）
+```
+
+打印用户列表、最近 30 条注册/登录记录（带 IP）、每个人的学习进度，时间统一转成北京时间。**线上注册的人只会出现在这个命令的结果里，Navicat 连本地 `EnglishUser` 是看不到的。**
 - 目标库已有用户时会拒绝执行，确认要覆盖加 `--force`。
 - 跑完自动做逐表行数比对。
 

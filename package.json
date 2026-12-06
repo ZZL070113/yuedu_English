@@ -13,7 +13,8 @@
     "seed": "node server/seed/build.js && node server/seed.js",
     "seed:force": "node server/seed.js --force",
     "db:check": "node server/tools/db-check.js",
-    "db:migrate": "node server/tools/db-migrate.js"
+    "db:migrate": "node server/tools/db-migrate.js",
+    "db:users": "node server/tools/db-users.js"
   },
   "engines": {
     "node": ">=20.0.0"
