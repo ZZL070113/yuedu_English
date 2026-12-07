@@ -17,6 +17,7 @@ const mysql = require('mysql2/promise');
 const CFG = require('./config');
 const { seedCurriculum } = require('./seed');
 const AI = require('./ai');
+const QUIZ = require('./quiz');
 
 const ROOT = path.resolve(__dirname, '..');      // 前端 HTML 所在目录
 const PORT = CFG.port;
@@ -650,6 +651,62 @@ async function handleLesson(req, res, query) {
   });
 }
 
+/* 单元测验：按本单元词表 + 语法点动态出题，干扰项来自同年级真实词库 */
+async function handleQuiz(req, res, query) {
+  const textbook = String(query.get('textbook') || 'pep');
+  const grade = Number(query.get('grade'));
+  const no = Number(query.get('no'));
+  const termRaw = query.get('term');
+  const term = termRaw === null || termRaw === '' ? 0 : Number(termRaw);
+  const size = Math.max(8, Math.min(24, Number(query.get('n')) || 16));
+
+  if (!grade || !no) return fail(res, 400, '缺少 grade / no 参数');
+
+  const [uRows] = await pool.query(
+    'SELECT id, title, theme FROM units WHERE textbook_id = ? AND grade = ? AND term = ? AND unit_no = ?',
+    [textbook, grade, term, no]
+  );
+  if (!uRows.length) return fail(res, 404, '没有找到该单元');
+  const unit = uRows[0];
+
+  const [words] = await pool.query(
+    'SELECT word, ipa, zh, example FROM words WHERE unit_id = ? ORDER BY ord',
+    [unit.id]
+  );
+  if (!words.length) return fail(res, 404, '该单元暂无词条，无法出题');
+
+  const [gs] = await pool.query(
+    'SELECT title, examples, quiz FROM grammars WHERE unit_id = ?',
+    [unit.id]
+  );
+
+  const [poolRows] = await pool.query(
+    'SELECT w.word, w.zh FROM words w JOIN units u ON u.id = w.unit_id ' +
+    'WHERE u.textbook_id = ? AND u.grade = ? AND u.id <> ? LIMIT 1200',
+    [textbook, grade, unit.id]
+  );
+
+  const questions = QUIZ.buildQuiz({
+    words: words.map(w => ({ w: w.word, ipa: w.ipa, zh: w.zh, ex: w.example })),
+    grammar: gs.length
+      ? { title: gs[0].title, examples: gs[0].examples || [], quiz: gs[0].quiz || {} }
+      : null,
+    pool: poolRows.map(r => ({ w: r.word, zh: r.zh })),
+    size
+  });
+
+  ok(res, {
+    unit: {
+      key: textbook + '_' + grade + '_' + term + '_' + no,
+      textbook, grade, term, no,
+      title: unit.title,
+      theme: unit.theme
+    },
+    total: questions.length,
+    questions
+  });
+}
+
 /* ========================= 路由 ========================= */
 const server = http.createServer(async (req, res) => {
   const t0 = process.hrtime.bigint();
@@ -691,6 +748,9 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/api/lesson' && method === 'GET')
       return handleLesson(req, res, url.searchParams);
+
+    if (pathname === '/api/quiz' && method === 'GET')
+      return handleQuiz(req, res, url.searchParams);
 
     /* 语音合成：手机浏览器没有英文音色时，前端改播这里返回的 MP3 */
     if (pathname === '/api/tts' && method === 'GET')

@@ -79,14 +79,19 @@ async function main() {
       const d = await r.json();
       if(!d.ok) return '注册失败: '+d.message;
       state.user={id:d.user.id, nick:d.user.nick};
+      PROG_READY=false;
       await goHome();
       await new Promise(r=>setTimeout(r,700));
       return {
+        侧栏单元数: document.querySelectorAll('#unitList .uitem').length,
+        侧栏单元首项: (document.querySelector('#unitList .uitem')||{}).textContent.replace(/\\s+/g,' ').trim(),
+        进度条: document.querySelectorAll('#unitList .bar i').length,
         教材数: document.querySelectorAll('#selTb option').length,
         年级选项: [...document.querySelectorAll('#selGrade option')].map(o=>o.textContent),
         单元首项: (document.querySelector('#selUnit option')||{}).textContent,
         单元数: document.querySelectorAll('#selUnit option').length,
-        路径卡: document.querySelectorAll('.pathcard').length
+        路径卡: document.querySelectorAll('.pathcard').length,
+        统计卡: document.querySelectorAll('.kpi').length
       };
     })()
   `));
@@ -141,7 +146,47 @@ async function main() {
       const s=document.getElementById('quizSubmit');
       if(s) s.click();
       await new Promise(r=>setTimeout(r,700));
-      return (document.getElementById('quizFb')||{}).textContent;
+      return (document.getElementById('quizFb')||{}).textContent.slice(0,60);
+    })()
+  `));
+
+  /* 单元测验：抽题 → 逐题作答 → 交卷 → 出分 */
+  log('单元测验', await ev(`
+    (async()=>{
+      switchStudy('quiz');
+      await new Promise(r=>setTimeout(r,1500));
+      const total = document.querySelectorAll('.qnav .dots i').length;
+      const kinds = [...new Set(QZ.qs.map(q=>q.kind))];
+      let guard = 0;
+      while(guard++ < 60){
+        const fin = [...document.querySelectorAll('.qnav .btn')].find(b=>b.textContent.includes('查看成绩'));
+        if(fin && !fin.disabled){ fin.click(); break; }
+        const inp = document.getElementById('spellIn');
+        if(inp){ inp.value = QZ.qs[QZ.i].answer; qzSpellSubmit(); }
+        else {
+          const opts = document.querySelectorAll('.qopt:not([disabled])');
+          if(opts.length) opts[guard % opts.length].click();
+        }
+        const next = [...document.querySelectorAll('.qnav .btn')].find(b=>b.textContent.includes('下一题'));
+        if(next) next.click();
+        await new Promise(r=>setTimeout(r,40));
+      }
+      await new Promise(r=>setTimeout(r,900));
+      return {
+        题数: total,
+        题型: kinds,
+        得分: (document.querySelector('.scorehero .big')||{}).textContent,
+        错题回顾: document.querySelectorAll('.qreview .rvitem').length,
+        步骤条: document.querySelectorAll('.steps .step').length,
+        步骤标记: (document.querySelectorAll('.steps .step')[2]||{}).textContent.replace(/\s+/g,' ').trim()
+      };
+    })()
+  `));
+
+  log('测验后侧栏分数', await ev(`
+    (async()=>{
+      const it = [...document.querySelectorAll('#unitList .uitem')].find(x=>x.classList.contains('cur'));
+      return { 当前项: (it||{}).textContent.replace(/\\s+/g,' ').trim(), 有分数: !!(it&&it.querySelector('.sc')) };
     })()
   `));
 
@@ -173,7 +218,16 @@ async function main() {
   await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   log('手机首页', await ev(`
     (async()=>{ await goHome(); await new Promise(r=>setTimeout(r,600));
-      return { 路径卡: document.querySelectorAll('.pathcard').length, 横向溢出: document.documentElement.scrollWidth }; })()
+      return { 路径卡: document.querySelectorAll('.pathcard').length,
+        横向溢出: document.documentElement.scrollWidth,
+        汉堡按钮: getComputedStyle(document.querySelector('.burger')).display }; })()
+  `));
+
+  log('手机抽屉', await ev(`
+    (async()=>{ toggleSide(true); await new Promise(r=>setTimeout(r,400));
+      return { 侧栏打开: document.getElementById('side').classList.contains('open'),
+        遮罩: document.getElementById('scrim').classList.contains('show'),
+        单元数: document.querySelectorAll('#unitList .uitem').length }; })()
   `));
 
   log('JS报错', errors.length ? errors.slice(0, 6) : '无');

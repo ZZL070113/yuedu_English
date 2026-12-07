@@ -1,6 +1,9 @@
 # 悦读英语
 
-中小学英语阅读训练 + 语法速查 + 学习进度记录 + 学习陪伴 AI「悦悦 Yoyo」。
+中小学英语发音训练 + 语法速查 + 单元测验 + 学习进度记录 + 学习陪伴 AI「悦悦 Yoyo」。
+
+页面为左侧导航栏 + 右侧内容区：侧栏常驻单元列表并显示每个单元的学习状态（未开始 / 学习中 / 已测验得分），
+一个单元按「发音学习 → 语法学习 → 单元测验」三步走完。
 后端为零依赖的 Node 原生 http（只依赖 `mysql2`），前端是单文件 HTML，由后端同源托管。
 
 ## 技术栈
@@ -121,7 +124,7 @@ npm run db:stats -- --local  # 本地
 
 ```bash
 npm test           # 接口冒烟 17 项
-npm run test:ui    # 无头浏览器实测页面（会创建临时账号）
+npm run test:ui    # 无头浏览器实测页面（含侧栏、测验全流程，会创建临时账号）
 npm run test:ai    # 悦悦面板实测（会创建临时账号）
 ```
 
@@ -131,6 +134,7 @@ npm run test:ai    # 悦悦面板实测（会创建临时账号）
 悦读英语.html          前端单文件
 server/server.js        HTTP 服务 / 路由 / 会话 / 静态托管
 server/ai.js            DeepSeek 调用与学情解读
+server/quiz.js          单元测验出题器（词义/中译英/例句填空/听音/拼写/语法）
 server/config.js        配置（环境变量优先，本地可读 .env）
 server/schema.js        业务表 DDL（服务启动与迁移工具共用）
 server/seed.js          教材数据幂等灌入

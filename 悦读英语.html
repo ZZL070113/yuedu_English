@@ -110,8 +110,10 @@
   .bread b{color:var(--brand-d)}
 
   .selbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  select.sel{appearance:none;border:2px solid var(--line);border-radius:11px;padding:11px 14px;
-    font-size:15px;background:#fff;color:var(--ink);min-width:150px;font-weight:600;cursor:pointer}
+  select.sel{appearance:none;border:2px solid var(--line);border-radius:11px;padding:11px 38px 11px 14px;
+    font-size:15px;background:#fff;color:var(--ink);min-width:150px;font-weight:600;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235b6b8c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center}
   select.sel:focus{outline:none;border-color:var(--brand)}
 
   .toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(20px);
@@ -120,7 +122,7 @@
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   .modal{position:fixed;inset:0;background:rgba(20,32,60,.5);display:none;align-items:center;
-    justify-content:center;z-index:80;padding:18px}
+    justify-content:center;z-index:96;padding:18px}
   .modal.show{display:flex}
   .modal .panel{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:24px;box-shadow:var(--shadow)}
   .modal h3{font-size:19px;margin-bottom:8px}
@@ -345,18 +347,251 @@
   }
   @media(max-width:380px){ .ai-strip .it b{font-size:13px} }
 
+  /* ================= 新框架：左侧导航 + 右侧内容 ================= */
+  .shell{display:flex;min-height:100vh}
+
+  /* ---- 侧栏 ---- */
+  .side{position:fixed;inset:0 auto 0 0;width:276px;background:#fff;border-right:1px solid var(--line);
+    display:flex;flex-direction:column;z-index:92}
+  .side-brand{display:flex;align-items:center;gap:10px;padding:18px 18px 12px;font-weight:800;
+    font-size:18px;letter-spacing:.4px;flex:none}
+  .side-brand .dot{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#7aa8ff);
+    color:#fff;display:grid;place-items:center;font-size:17px;font-weight:900;box-shadow:0 4px 12px rgba(58,122,254,.3)}
+  .side-brand small{display:block;font-size:11px;font-weight:600;color:#93a1bd;letter-spacing:1.2px}
+
+  .side-nav{padding:6px 12px 4px;display:flex;flex-direction:column;gap:3px;flex:none}
+  .navi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;color:var(--sub);
+    font-weight:600;font-size:14px;cursor:pointer;border:none;background:none;width:100%;
+    text-align:left;font-family:inherit;transition:.15s}
+  .navi:hover{background:var(--soft);color:var(--brand-d)}
+  .navi.on{background:linear-gradient(120deg,var(--brand),#5e95ff);color:#fff;
+    box-shadow:0 6px 16px rgba(58,122,254,.26)}
+  .navi .ic{width:20px;text-align:center;font-size:15px}
+
+  .side-sec{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 6px;
+    font-size:11.5px;letter-spacing:1.1px;color:#98a5c0;font-weight:800;flex:none}
+  .side-sec button{background:none;border:none;color:var(--brand-d);font-size:11.5px;font-weight:700;
+    cursor:pointer;font-family:inherit;padding:0}
+  .side-sec button:hover{text-decoration:underline}
+
+  .side-picker{padding:0 12px 8px;display:flex;gap:8px;flex:none}
+  .side-picker select{flex:1;min-width:0;appearance:none;border:1.5px solid var(--line);border-radius:10px;
+    padding:8px 10px;font-size:13px;font-weight:600;background:#fff;color:var(--ink);
+    font-family:inherit;cursor:pointer}
+  .side-picker select:focus{outline:none;border-color:var(--brand)}
+
+  .unitlist{flex:1;overflow-y:auto;overflow-x:hidden;padding:2px 12px 14px;scrollbar-width:thin}
+  .unitlist::-webkit-scrollbar{width:6px}
+  .unitlist::-webkit-scrollbar-thumb{background:#dbe3f3;border-radius:6px}
+  .uitem{display:block;width:100%;text-align:left;border:none;background:none;font-family:inherit;
+    padding:7px 10px;border-radius:10px;cursor:pointer;margin-bottom:1px;transition:.14s}
+  .uitem:hover{background:var(--soft)}
+  .uitem.cur{background:var(--soft);box-shadow:inset 0 0 0 1.5px rgba(58,122,254,.35)}
+  .uitem .row1{display:flex;align-items:center;gap:6px}
+  .uitem .no{font-size:11px;font-weight:800;color:var(--brand-d);background:#eef3ff;
+    border-radius:6px;padding:1px 6px;flex:none;min-width:34px;text-align:center}
+  .uitem.done .no{background:#e8f9ef;color:var(--green-d)}
+  .uitem .nm{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--ink);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .uitem .sc{font-size:11px;font-weight:800;color:var(--green-d);flex:none}
+  .uitem .sc.mid{color:#e08b18}
+  .uitem .sc.low{color:#e74c3c}
+  .uitem .bar{height:3px;background:#edf1f9;border-radius:99px;overflow:hidden;margin-top:4px}
+  .uitem .bar i{display:block;height:100%;border-radius:99px;background:#cfdcff;transition:width .4s}
+  .uitem.done .bar i{background:linear-gradient(90deg,#34c26b,#7ee2a5)}
+  .uitem.part .bar i{background:linear-gradient(90deg,var(--brand),#86adff)}
+
+  .side-foot{border-top:1px solid var(--line);padding:10px 12px;display:flex;align-items:center;
+    gap:8px;flex:none;background:#fbfcff}
+  .side-foot .av{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--brand-d);
+    display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+  .side-foot .who3{flex:1;min-width:0;font-size:13px;font-weight:700;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .side-foot .who3 span{display:block;font-size:11px;color:var(--sub);font-weight:600}
+  .side-foot .out{background:none;border:none;color:var(--sub);font-size:12px;font-weight:700;
+    cursor:pointer;font-family:inherit;padding:6px}
+  .side-foot .out:hover{color:#e74c3c}
+
+  /* ---- 主区 ---- */
+  .main{margin-left:276px;flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh}
+  .topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;
+    padding:11px 26px;background:rgba(245,248,255,.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line)}
+  .burger{display:none;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);
+    background:#fff;font-size:17px;cursor:pointer;color:var(--ink);flex:none;line-height:1}
+  .tb-title{font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tb-title span{font-weight:600;font-size:12.5px;color:var(--sub);margin-left:8px}
+  .tb-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .content{padding:20px 26px 70px;width:100%;max-width:1160px;margin:0 auto;flex:1}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(20,32,60,.42);z-index:91}
+
+  /* 顶栏按钮改浅色底（原样式是给蓝色 header 用的） */
+  .navbtn{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;
+    padding:8px 13px;font-size:13.5px;cursor:pointer;font-weight:700;transition:.15s;font-family:inherit}
+  .navbtn:hover{border-color:var(--brand);color:var(--brand-d)}
+  .navbtn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .navbtn.primary:hover{background:var(--brand-d);color:#fff}
+  .who{font-size:13px;color:var(--sub);font-weight:600}
+
+  @media(max-width:960px){
+    .side{transform:translateX(-100%);transition:transform .26s ease;width:284px;
+      box-shadow:14px 0 40px rgba(20,40,90,.18)}
+    .side.open{transform:none}
+    .main{margin-left:0}
+    .topbar{padding:10px 14px}
+    .burger{display:block}
+    .content{padding:14px 14px 80px}
+    .scrim.show{display:block}
+    .tb-title span{display:none}
+  }
+
+  /* ================= 概览页 ================= */
+  .hello{background:linear-gradient(125deg,#e9f1ff,#f6faff 62%,#fff);border:1px solid var(--line);
+    border-radius:18px;padding:22px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .hello h1{font-size:23px;margin-bottom:6px;letter-spacing:.2px}
+  .hello p{color:var(--sub);font-size:14px;max-width:620px}
+  .hello .pill{margin-top:12px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    box-shadow:0 4px 14px rgba(40,70,140,.05)}
+  .kpi .v{font-size:24px;font-weight:800;color:var(--brand-d);line-height:1.2}
+  .kpi .v small{font-size:13px;color:var(--sub);font-weight:700}
+  .kpi .l{font-size:12.5px;color:var(--sub);margin-top:2px;font-weight:600}
+  .kpi.green .v{color:var(--green-d)}
+  .kpi.orange .v{color:var(--accent-d)}
+
+  .resume{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .resume .ring{width:70px;height:70px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:conic-gradient(var(--brand) calc(var(--p)*1%),#e3ebf9 0);position:relative}
+  .resume .ring::after{content:"";position:absolute;inset:7px;background:#fff;border-radius:50%}
+  .resume .ring b{position:relative;z-index:1;font-size:16px;color:var(--brand-d)}
+  .resume .rt{flex:1;min-width:200px}
+  .resume .rt .t1{font-weight:800;font-size:16px}
+  .resume .rt .t2{font-size:13px;color:var(--sub);margin-top:2px}
+  .resume .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* ================= 学习步骤条 ================= */
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .step{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:2px solid var(--line);
+    background:#fff;cursor:pointer;font-weight:700;font-size:13.5px;color:var(--sub);font-family:inherit;
+    transition:.15s}
+  .step:hover{border-color:#bfd2ff}
+  .step .n{width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--brand-d);
+    display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+  .step.on{border-color:var(--brand);background:var(--soft);color:var(--brand-d)}
+  .step.on .n{background:var(--brand);color:#fff}
+  .step.ok .n{background:var(--green);color:#fff}
+  .step .tagx{font-size:10.5px;font-weight:800;background:#e8f9ef;color:var(--green-d);
+    border-radius:6px;padding:1px 6px}
+
+  /* ================= 单元测验 ================= */
+  .quizhead{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+  .quizhead .lab{font-size:13px;font-weight:700;color:var(--sub)}
+  .quizhead .lab b{color:var(--brand-d);font-size:15px}
+  .qbar{flex:1;min-width:130px;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+  .qbar i{display:block;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,var(--brand),#6ba6ff);transition:width .3s ease}
+  .qcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;
+    box-shadow:var(--shadow)}
+  .qkind{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.6px;
+    background:var(--soft);color:var(--brand-d);border-radius:7px;padding:2px 9px}
+  .qkind.g{background:#fff4e8;color:var(--accent-d)}
+  .qstem{font-size:17px;font-weight:700;line-height:1.7;margin:10px 0 14px}
+  .qstem .bl{color:var(--brand);font-weight:900;letter-spacing:1px}
+  .qstem .hz{display:block;font-size:13px;color:var(--sub);font-weight:600;margin-top:4px}
+  .qopts{display:flex;flex-direction:column;gap:9px}
+  .qopt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);
+    background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;
+    font-family:inherit;color:var(--ink);transition:.13s}
+  .qopt:hover{border-color:var(--brand);background:#fafcff}
+  .qopt .k{width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--brand-d);
+    display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+  .qopt.sel{border-color:var(--brand);background:var(--soft)}
+  .qopt.correct{border-color:var(--green);background:#eafaf0}
+  .qopt.correct .k{background:var(--green);color:#fff}
+  .qopt.wrong{border-color:#e74c3c;background:#fdecea}
+  .qopt.wrong .k{background:#e74c3c;color:#fff}
+  .qopt:disabled{cursor:default}
+  .spellwrap{margin:6px 0 4px}
+  .spellwrap input{width:100%;border:2px solid var(--line);border-radius:12px;padding:13px 15px;
+    font-size:18px;font-weight:700;letter-spacing:1.5px;color:var(--ink);font-family:inherit;background:#fff}
+  .spellwrap input:focus{outline:none;border-color:var(--brand)}
+  .spelltip{font-size:13px;color:var(--sub);margin-top:8px}
+  .qfb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.65;display:none}
+  .qfb.show{display:block}
+  .qfb.ok{background:#eafaf0;color:var(--green-d)}
+  .qfb.no{background:#fdecea;color:#c0392b}
+  .qfb b{color:inherit;font-weight:800}
+  .qnav{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .qnav .dots{display:flex;gap:4px;flex-wrap:wrap;flex:1;min-width:120px}
+  .qnav .dots i{width:9px;height:9px;border-radius:3px;background:#e3ebf9;display:block}
+  .qnav .dots i.ok{background:var(--green)}
+  .qnav .dots i.bad{background:#e74c3c}
+  .qnav .dots i.cur{background:var(--brand);transform:scale(1.35)}
+  .listenbtn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--brand);background:#fff;
+    color:var(--brand-d);border-radius:11px;padding:10px 16px;font-size:14px;font-weight:700;
+    cursor:pointer;font-family:inherit;margin-bottom:10px}
+  .listenbtn:hover{background:var(--soft)}
+  .listenbtn.on{background:var(--brand);color:#fff}
+
+  .scorehero{text-align:center;padding:8px 0 4px}
+  .scorehero .big{font-size:46px;font-weight:900;line-height:1.1;color:var(--brand-d)}
+  .scorehero .big small{font-size:16px;color:var(--sub);font-weight:700}
+  .scorehero .txt{font-size:14px;color:var(--sub);margin-top:6px}
+  .scorehero .txt b{color:var(--ink)}
+  .qreview{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .rvitem{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #eef2fa;font-size:13.5px}
+  .rvitem:last-child{border-bottom:none}
+  .rvitem .ic{flex:none;width:20px;text-align:center}
+  .rvitem .qq{font-weight:700}
+  .rvitem .aa{color:var(--sub);font-size:12.5px;margin-top:2px}
+  .rvitem .aa b{color:var(--green-d)}
+
+  @media(max-width:860px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+  }
+
 </style>
 </head>
 <body>
 
-<header class="app">
-  <div class="bar">
-    <div class="logo"><span class="dot">悦</span> 悦读英语</div>
-    <div class="right" id="topRight"></div>
-  </div>
-</header>
+<div class="shell">
 
-<div class="wrap" id="app"><!-- screens injected here --></div>
+  <!-- ============ 左侧导航 ============ -->
+  <aside class="side" id="side">
+    <div class="side-brand">
+      <span class="dot">悦</span>
+      <div>悦读英语<small>READ &amp; LEARN</small></div>
+    </div>
+
+    <nav class="side-nav">
+      <button class="navi" id="navHome" onclick="goHome()"><span class="ic">🏠</span>学习概览</button>
+      <button class="navi" id="navProgress" onclick="goProgress()"><span class="ic">📈</span>我的进度</button>
+      <button class="navi" id="navAI" onclick="aiToggle(true)"><span class="ic">🐦</span>问问悦悦</button>
+    </nav>
+
+    <div class="side-sec">
+      <span id="sideScope">当前教材</span>
+      <button onclick="openGramList()">语法速查</button>
+    </div>
+    <div class="unitlist" id="unitList"></div>
+
+    <div class="side-foot" id="sideFoot"></div>
+  </aside>
+
+  <div class="scrim" id="scrim" onclick="toggleSide(false)"></div>
+
+  <!-- ============ 右侧内容 ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="burger" onclick="toggleSide(true)" aria-label="打开导航">☰</button>
+      <div class="tb-title" id="tbTitle">学习概览</div>
+      <div class="tb-right" id="topRight"></div>
+    </header>
+    <div class="content" id="app"><!-- screens injected here --></div>
+  </div>
+
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -406,11 +641,11 @@
     <span class="close" onclick="closeHelp()">×</span>
     <h3>使用说明</h3>
     <p><b>学生 / 家长：</b></p>
-    <p>① 在登录页用昵称注册一个账号（无需真实姓名、手机号）。<br>
-       ② 进入主页后，依次选择「年级 → 教材 → 单元」，点「开始学习」。<br>
-       ③ 在「发音学习」里点 🔊 听标准发音，点 🎤 录音跟读，或用「朗读测评」检查读音。<br>
-       ④ 在「语法学习」里看讲解、做随堂练习，提交后查看得分与解析。<br>
-       ⑤ 进度页会记录你完成的单元和得分。<br>
+    <p>① 用昵称注册一个账号（无需真实姓名、手机号）。<br>
+       ② 左侧是导航栏：点单元列表里的任意单元直接开始，每个单元下方的细条显示学习状态（未开始 / 学习中 / 已测验得分）。<br>
+       ③ 一个单元走完三步：<b>发音学习 → 语法学习 → 单元测验</b>，顶部步骤条可以随时来回切。<br>
+       ④ 单元测验 15–18 题，含词义、中译英、例句填空、听音选词、拼写和语法填空；交卷立刻出分、列出错题与正确答案，成绩自动记进左侧进度和「我的进度」页。<br>
+       ⑤ 手机或窄屏时，左上角 ☰ 打开导航栏。<br>
        ⑥ 右下角的小鹦鹉「悦悦」会读你的练习记录，帮你做学情检测、安排每天练什么。点它聊天，点「📊 学情」出诊断报告，点消息里的英文单词可以直接听发音。</p>
     <p><b>老师 / 家长（维护）：</b></p>
     <p>词表与语法点全部存放在 MySQL 的 <code>EnglishUser</code> 库中（<code>textbooks / units / words / grammars</code> 四张表），页面按需拉取，不再硬编码。要换教材或补单词，直接改数据库或用 Navicat 编辑即可，无需改动页面代码。</p>
@@ -488,7 +723,11 @@ function gradesOf(textbook){
 let state = {
   user: null,
   sel: { textbook:"pep", grade:3, unit:0 },
-  lastLesson: null
+  lastLesson: null,
+  progress: {},          // unit_key -> { score, date }
+  visited: new Set(),    // 本地记录的「打开过」单元
+  seen: {},              // unit_key -> { pron:1, gram:1 }
+  view: "home"
 };
 
 /* 前端始终与 Node 后端同源：localhost、127.0.0.1、局域网 IP 访问都能用 */
@@ -802,25 +1041,157 @@ function assessReading(card, word){
   }catch(err){ toast("朗读测评不可用"); }
 }
 
-/* ===================== 渲染：顶栏 ===================== */
+/* ===================== 渲染：顶栏 / 侧栏 ===================== */
+function setTitle(main, sub){
+  const el = document.getElementById("tbTitle");
+  if(el) el.innerHTML = esc(main) + (sub ? `<span>${esc(sub)}</span>` : "");
+}
+
 function renderTop(){
-  const r=document.getElementById("topRight");
+  const r = document.getElementById("topRight");
+  if(!r) return;
   if(state.user){
-    r.innerHTML=`<span class="who">👋 ${esc(state.user.nick)}</span>
-      <button class="navbtn" onclick="goHome()">学习</button>
-      <button class="navbtn" onclick="goProgress()">进度</button>
-      <button class="navbtn" onclick="aiToggle(true)">🐦 悦悦</button>
-      <button class="navbtn" onclick="openHelp()">说明</button>
+    r.innerHTML = `<button class="navbtn" onclick="openHelp()">使用说明</button>
       <button class="navbtn primary" onclick="logout()">退出</button>`;
   }else{
-    r.innerHTML=`<button class="navbtn" onclick="openHelp()">使用说明</button>
+    r.innerHTML = `<button class="navbtn" onclick="openHelp()">使用说明</button>
       <button class="navbtn primary" onclick="goAuth()">登录 / 注册</button>`;
   }
+  renderSideFoot();
+}
+
+function renderSideFoot(){
+  const f = document.getElementById("sideFoot");
+  if(!f) return;
+  if(state.user){
+    const c = (state.user.nick || "学").slice(0, 1);
+    f.innerHTML = `<div class="av">${esc(c)}</div>
+      <div class="who3">${esc(state.user.nick)}<span>进度已同步</span></div>
+      <button class="out" onclick="logout()">退出</button>`;
+  }else{
+    f.innerHTML = `<div class="av">?</div>
+      <div class="who3">未登录<span>登录后保存进度</span></div>
+      <button class="out" onclick="goAuth()">登录</button>`;
+  }
+}
+
+function toggleSide(on){
+  const s = document.getElementById("side");
+  const sc = document.getElementById("scrim");
+  if(!s) return;
+  const next = on === undefined ? !s.classList.contains("open") : !!on;
+  s.classList.toggle("open", next);
+  if(sc) sc.classList.toggle("show", next);
+}
+
+function navMark(view){
+  ["navHome","navProgress","navAI"].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.classList.toggle("on", id === view);
+  });
+}
+
+/* ---------- 单元学习状态（Sidebar 小进度条） ---------- */
+const VISITED_KEY = "yuedu_visited_v1";
+
+function loadVisited(){
+  try{
+    const raw = localStorage.getItem(VISITED_KEY);
+    if(raw) return new Set(JSON.parse(raw) || []);
+  }catch(e){}
+  return new Set();
+}
+
+function saveVisited(){
+  try{ localStorage.setItem(VISITED_KEY, JSON.stringify([...state.visited])); }catch(e){}
+}
+
+function unitKeyOf(u, ctx){
+  const tb = ctx && ctx.tb ? ctx.tb : state.sel.textbook;
+  const g  = ctx && ctx.grade ? ctx.grade : state.sel.grade;
+  return tb + "_" + g + "_" + ((u && u.term) || 0) + "_" + (u && u.no);
+}
+
+function unitState(u, ctx){
+  const k = unitKeyOf(u, ctx);
+  const p = state.progress[k];
+  const score = (p && p.score !== undefined && p.score !== null) ? Number(p.score) : null;
+  const visited = state.visited.has(k);
+  let pct = 0;
+  if(visited) pct = 45;
+  if(score !== null) pct = Math.max(65, Math.min(100, 55 + score * 0.45));
+  return { key:k, score, visited, pct };
+}
+
+function markVisited(){
+  const u = (unitsOf(state.sel.textbook, state.sel.grade) || [])[state.sel.unit];
+  if(!u) return;
+  const k = unitKeyOf(u);
+  if(!state.visited.has(k)){ state.visited.add(k); saveVisited(); }
+}
+
+function renderSidebar(){
+  const box = document.getElementById("unitList");
+  const scope = document.getElementById("sideScope");
+  if(!box) return;
+  const g = GRADES[state.sel.grade];
+  const tb = textbookById(state.sel.textbook);
+  if(scope) scope.textContent = (tb.name || "") + (g ? " · " + g.label : "");
+  if(!CUR_READY){
+    box.innerHTML = `<div class="empty" style="padding:16px;font-size:13px">加载中…</div>`;
+    return;
+  }
+  const list = unitsOf(state.sel.textbook, state.sel.grade);
+  if(!list.length){
+    box.innerHTML = `<div class="empty" style="padding:16px;font-size:13px">该年级暂无单元</div>`;
+    return;
+  }
+  box.innerHTML = list.map((u,i)=>{
+    const st = unitState(u);
+    const cur = i === state.sel.unit ? "cur " : "";
+    const cls = st.score !== null ? (st.score >= 80 ? "done" : "part") : (st.visited ? "part" : "");
+    const scCls = st.score >= 80 ? "" : (st.score >= 60 ? "mid" : "low");
+    return `<button class="uitem ${cur}${cls}" onclick="openUnit(${i})">
+      <div class="row1">
+        <span class="no">${u.term === 1 ? "上" : (u.term === 2 ? "下" : "")}U${u.no}</span>
+        <span class="nm">${esc(u.title)}</span>
+        ${st.score !== null ? `<span class="sc ${scCls}">${st.score}</span>` : ""}
+      </div>
+      ${st.pct > 0 ? `<div class="bar"><i style="width:${st.pct}%"></i></div>` : ""}
+    </button>`;
+  }).join("");
+}
+
+function openUnit(i){
+  state.sel.unit = i;
+  toggleSide(false);
+  startLesson("pron");
+}
+
+/* ---------- 进度数据（一次拉全，侧栏/概览共用） ---------- */
+let PROG_READY = false;
+
+async function loadProgress(force){
+  if(!state.user){ state.progress = {}; PROG_READY = true; return state.progress; }
+  if(PROG_READY && !force) return state.progress;
+  try{
+    const d = await api("/api/progress");
+    const map = {};
+    (d.items || []).forEach(it => { if(it.key) map[it.key] = it; });
+    state.progress = map;
+    PROG_READY = true;
+  }catch(e){
+    console.warn("进度读取失败：", e.message);
+  }
+  return state.progress;
 }
 
 /* ===================== 屏幕：登录 / 注册 ===================== */
 function goAuth(){
+  navMark(null);
+  state.view = "auth";
   renderTop();
+  setTitle("登录 / 注册");
   const app=document.getElementById("app");
   app.innerHTML=`
   <div class="card auth">
@@ -861,6 +1232,8 @@ async function doLogin(){
   try{
     const d=await api("/api/auth/login",{method:"POST",body:{username:nick,password:pwd}});
     state.user={id:d.user.id, nick:d.user.nick};
+    PROG_READY=false;
+    await loadProgress(true);
     toast("登录成功，欢迎回来 "+d.user.nick);
     goHome();
   }catch(e){
@@ -881,6 +1254,8 @@ async function doRegister(){
   try{
     const d=await api("/api/auth/register",{method:"POST",body:{username:nick,password:pwd}});
     state.user={id:d.user.id, nick:d.user.nick};
+    PROG_READY=false;
+    state.progress={};
     toast("注册成功，开始你的英语之旅吧！");
     goHome();
   }catch(e){
@@ -892,21 +1267,28 @@ async function doRegister(){
 async function logout(){
   try{ await api("/api/auth/logout",{method:"POST"}); }catch(e){}
   state.user=null;
+  state.progress={};
+  PROG_READY=false;
   toast("已退出登录");
   goAuth();
 }
 
-/* ===================== 屏幕：主页（选择） ===================== */
+/* ===================== 屏幕：概览（首页） ===================== */
 async function goHome(){
+  navMark("navHome");
+  state.view = "home";
   renderTop();
+  setTitle("学习概览");
   const app=document.getElementById("app");
   app.innerHTML=`<div class="card empty">正在加载教材数据…</div>`;
 
   try{
     await loadCurriculum();
+    await loadProgress();
   }catch(e){
     app.innerHTML=`<div class="card empty">教材加载失败：${esc(e.message)}<br>
       <button class="btn" style="margin-top:12px" onclick="goHome()">重试</button></div>`;
+    renderSidebar();
     return;
   }
   if(!CUR.textbooks.length){
@@ -922,6 +1304,8 @@ async function goHome(){
   const list=unitsOf(state.sel.textbook, state.sel.grade);
   if(state.sel.unit>=list.length) state.sel.unit=0;
 
+  renderSidebar();
+
   const gradeOpts=gs.map(g=>`<option value="${g}" ${g===state.sel.grade?"selected":""}>${GRADES[g].phase}·${GRADES[g].label}</option>`).join("");
   const tbOpts=CUR.textbooks.map(t=>`<option value="${t.id}" ${t.id===state.sel.textbook?"selected":""}>${esc(t.name)}（${esc(t.org||"")}）</option>`).join("");
   const unitOpts=list.map((u,i)=>`<option value="${i}" ${i===state.sel.unit?"selected":""}>${esc(unitLabel(u))}（${u.wordCount}词）</option>`).join("");
@@ -930,23 +1314,54 @@ async function goHome(){
   const curTb=CUR.textbooks.find(t=>t.id===state.sel.textbook)||{};
   const totalWords=list.reduce((s,u)=>s+u.wordCount,0);
 
+  const stAll = list.map(u=>unitState(u));
+  const scored = stAll.filter(s=>s.score!==null);
+  const doneN = scored.length;
+  const avg = doneN ? Math.round(scored.reduce((a,s)=>a+s.score,0)/doneN) : 0;
+  const bookPct = list.length ? Math.round(doneN/list.length*100) : 0;
+  const curSt = cur ? unitState(cur) : {pct:0,score:null,visited:false};
+  const curPct = Math.round(curSt.pct);
+
   app.innerHTML=`
-  <div class="card hero">
-    <h1>👋 ${state.user?esc(state.user.nick)+"，":""}一起把英语读准、学懂！</h1>
-    <p>选好年级、教材和单元，就能进入该单元的<strong>发音练习与语法讲解</strong>。先听标准音、再录音跟读，最后做随堂练习检验掌握情况。</p>
-    <div style="margin-top:12px">
+  <div class="hello">
+    <h1>${state.user?"👋 "+esc(state.user.nick)+"，":"👋 "}今天也来读几句吧</h1>
+    <p>${state.user?"学习记录已同步，随时接着上次的单元继续。":"现在就能学；登录后才会保存进度和得分。"}每个单元走完三步：先听标准音并跟读，再看语法讲解，最后做一次单元测验。</p>
+    <div>
       <span class="pill">🔊 标准发音</span><span class="pill">🎤 录音跟读</span>
-      <span class="pill">🧠 语法讲解</span><span class="pill">✅ 随堂练习</span>
+      <span class="pill">🧠 语法讲解</span><span class="pill">✅ 单元测验</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">${doneN}<small>/${list.length}</small></div><div class="l">已完成单元</div></div>
+    <div class="kpi green"><div class="v">${doneN?avg:"—"}</div><div class="l">平均得分</div></div>
+    <div class="kpi orange"><div class="v">${totalWords}</div><div class="l">本年级词条</div></div>
+    <div class="kpi"><div class="v">${bookPct}<small>%</small></div><div class="l">本年级完成度</div></div>
+  </div>
+
+  <div class="card">
+    <div class="resume">
+      <div class="ring" style="--p:${curPct}"><b>${curPct}%</b></div>
+      <div class="rt">
+        <div class="t1">${cur?esc(unitLabel(cur)):"—"}</div>
+        <div class="t2">${cur
+          ? cur.wordCount+" 个词 · "+(curSt.score!==null?("上次测验 "+curSt.score+" 分"):(curSt.visited?"学习中，还没测验":"还没开始"))
+          : ""}</div>
+      </div>
+      <div class="acts">
+        <button class="btn" onclick="startLesson('${curSt.visited||curSt.score!==null?"quiz":"pron"}')">${curSt.score!==null?"再测一次":"继续学习"}</button>
+        <button class="btn ghost" onclick="startLesson('pron')">从头学</button>
+      </div>
     </div>
   </div>
 
   <div class="card">
-    <h2 class="sec">第一步：选择你的学习内容</h2>
-    <div class="hint">${esc(curTb.name||"")}${curTb.note?" · "+esc(curTb.note):""} ｜ 本年级共 ${list.length} 个单元、${totalWords} 个词条</div>
+    <h2 class="sec">切换学习内容</h2>
+    <div class="hint">${esc(curTb.name||"")}${curTb.note?" · "+esc(curTb.note):""} ｜ 本年级 ${list.length} 个单元、${totalWords} 个词条</div>
     <div class="grid g3">
       <div class="field"><label>① 年级</label><select class="sel" id="selGrade" onchange="onGradeChange()">${gradeOpts}</select></div>
       <div class="field"><label>② 教材</label><select class="sel" id="selTb" onchange="onTbChange(this.value)">${tbOpts}</select></div>
-      <div class="field"><label>③ 单元</label><select class="sel" id="selUnit" onchange="state.sel.unit=+this.value;refreshPick()">${unitOpts}</select></div>
+      <div class="field"><label>③ 单元</label><select class="sel" id="selUnit" onchange="state.sel.unit=+this.value;refreshPick();renderSidebar()">${unitOpts}</select></div>
     </div>
     <div class="pickinfo" id="pickInfo">当前选择：<b>${cur?esc(unitLabel(cur)):""}</b>，共 ${cur?cur.wordCount:0} 个词</div>
     <button class="btn alt block" onclick="startLesson('pron')" style="margin-top:6px">🚀 开始学习该单元</button>
@@ -954,7 +1369,7 @@ async function goHome(){
 
   <div class="card">
     <h2 class="sec">学习路径</h2>
-    <div class="hint">点任意一块直接进入对应功能，用的就是上面选中的单元。</div>
+    <div class="hint">三步走完一个单元，测验成绩会自动记进进度。</div>
     <div class="grid g3">
       <button class="opt pathcard" onclick="startLesson('pron')">
         <div class="t">1️⃣ 发音学习</div>
@@ -966,10 +1381,10 @@ async function goHome(){
         <div class="d">单元语法点讲解 + 例句 + 随堂练习</div>
         <div class="meta">本册 ${list.length} 个单元 · 附整册速查</div>
       </button>
-      <button class="opt pathcard" onclick="goProgress()">
-        <div class="t">3️⃣ 进度记录</div>
-        <div class="d">记录已完成单元与练习得分</div>
-        <div class="meta">查看完成度、平均分与薄弱单元</div>
+      <button class="opt pathcard" onclick="startLesson('quiz')">
+        <div class="t">3️⃣ 单元测验</div>
+        <div class="d">词义、拼写、听力、语法填空，一次十几道</div>
+        <div class="meta">完成即出分，自动记录</div>
       </button>
     </div>
   </div>`;
@@ -995,8 +1410,30 @@ function onGradeChange(){
   goHome();
 }
 
-/* ===================== 屏幕：学习（发音 + 语法） ===================== */
+/* ===================== 屏幕：学习（发音 → 语法 → 测验） ===================== */
 let lessonTab = "pron";
+
+const SEEN_KEY = "yuedu_seen_tabs_v1";
+
+function loadSeen(){
+  try{
+    const raw = localStorage.getItem(SEEN_KEY);
+    if(raw) return JSON.parse(raw) || {};
+  }catch(e){}
+  return {};
+}
+
+function markSeen(key, tab){
+  if(!key) return;
+  state.seen[key] = state.seen[key] || {};
+  if(state.seen[key][tab]) return;
+  state.seen[key][tab] = 1;
+  try{ localStorage.setItem(SEEN_KEY, JSON.stringify(state.seen)); }catch(e){}
+}
+
+function seenOf(key){
+  return state.seen[key] || {};
+}
 
 async function startLesson(tab){
   lessonTab = tab || "pron";
@@ -1006,8 +1443,10 @@ async function startLesson(tab){
   if(!list.length){ toast("该年级暂无单元数据"); return; }
 
   const idx=Math.max(0, Math.min(state.sel.unit, list.length-1));
+  state.sel.unit = idx;
   const target=list[idx];
   const app=document.getElementById("app");
+  setTitle(unitLabel(target), tb.name+" · "+GRADES[g].label);
   app.innerHTML=`<div class="card empty">正在加载《${esc(target.title)}》…</div>`;
 
   let d;
@@ -1015,38 +1454,286 @@ async function startLesson(tab){
     d = await fetchLesson(tb.id, g, target.no, target.term);
   }catch(e){
     app.innerHTML=`<div class="card empty">单元加载失败：${esc(e.message)}<br>
-      <button class="btn" style="margin-top:12px" onclick="goHome()">返回选择</button></div>`;
+      <button class="btn" style="margin-top:12px" onclick="goHome()">返回概览</button></div>`;
     return;
   }
 
   state.lastLesson={
     g, no:target.no, term:target.term, tb,
+    key: tb.id+"_"+g+"_"+target.term+"_"+target.no,
     title:d.unit.title,
     theme:d.unit.title,
     words:d.words||[],
     grammar:d.grammar||null
   };
 
-  const wordCount=(d.words||[]).length;
+  markVisited();
+  renderSidebar();
   app.innerHTML=`
   <div class="card">
     <div class="bread">当前：<b>${esc(tb.name)}</b> · ${GRADES[g].phase}${GRADES[g].label} · ${esc(unitLabel(target))}</div>
-    <div class="tabs">
-      <div class="tab ${lessonTab==="pron"?"on":""}" onclick="switchStudy('pron')">🔊 发音学习（${wordCount}词）</div>
-      <div class="tab ${lessonTab==="gram"?"on":""}" onclick="switchStudy('gram')">🧠 语法学习</div>
-    </div>
+    <div class="steps" id="stepBar"></div>
     <div id="studyBody"></div>
-    <div style="margin-top:14px"><button class="btn ghost" onclick="goHome()">← 返回选择</button></div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn ghost" onclick="goHome()">← 返回概览</button>
+      <button class="btn ghost" onclick="goProgress()">查看全部进度</button>
+    </div>
   </div>`;
+  renderSteps();
   switchStudy(lessonTab);
 }
 
+/* 步骤条：1 发音 → 2 语法 → 3 测验，做完的打勾 */
+function renderSteps(){
+  const bar = document.getElementById("stepBar");
+  const L = state.lastLesson;
+  if(!bar || !L) return;
+  const seen = seenOf(L.key);
+  const st = unitState({ term:L.term, no:L.no });
+  const done = st.score !== null;
+  const one = (tab, n, label, isDone) => `
+    <button class="step ${lessonTab===tab?"on":""} ${isDone?"ok":""}" onclick="switchStudy('${tab}')">
+      <span class="n">${isDone && lessonTab!==tab ? "✓" : n}</span>${label}
+      ${tab==="quiz" && done ? `<span class="tagx">${st.score} 分</span>` :
+        (tab!=="quiz" && isDone ? `<span class="tagx">已学</span>` : "")}
+    </button>`;
+  bar.innerHTML =
+    one("pron", 1, "发音学习", !!seen.pron) +
+    one("gram", 2, "语法学习", !!seen.gram) +
+    one("quiz", 3, "单元测验", done);
+}
+
 function switchStudy(tab){
-  lessonTab = tab;
-  const tabEls=document.querySelectorAll(".tabs .tab");
-  if(tabEls[0]) tabEls[0].classList.toggle("on",tab==="pron");
-  if(tabEls[1]) tabEls[1].classList.toggle("on",tab==="gram");
-  if(tab==="pron") renderPron(); else renderGrammar();
+  lessonTab = tab || "pron";
+  if(state.lastLesson) markSeen(state.lastLesson.key, lessonTab);
+  renderSteps();
+  if(tab==="pron") renderPron();
+  else if(tab==="gram") renderGrammar();
+  else renderQuiz();
+}
+
+/* ---------- 单元测验（题目由后端 /api/quiz 生成） ---------- */
+let QZ = null;
+
+async function renderQuiz(){
+  const body = document.getElementById("studyBody");
+  const L = state.lastLesson;
+  if(!body) return;
+  if(!L){ body.innerHTML = `<div class="empty">请先在左侧选一个单元。</div>`; return; }
+  if(QZ && QZ.key === L.key && !QZ.finished){ qzPaint(); return; }
+  body.innerHTML = `<div class="empty">正在为《${esc(L.title)}》出题…</div>`;
+
+  let d;
+  try{
+    d = await api("/api/quiz?textbook=" + encodeURIComponent(L.tb.id) +
+      "&grade=" + L.g + "&term=" + (L.term || 0) + "&no=" + L.no + "&n=18");
+  }catch(e){
+    body.innerHTML = `<div class="empty">题目生成失败：${esc(e.message)}<br>
+      <button class="btn" style="margin-top:12px" onclick="renderQuiz()">重试</button></div>`;
+    return;
+  }
+
+  const qs = d.questions || [];
+  if(!qs.length){
+    body.innerHTML = `<div class="empty">这个单元暂时没有可用题目。</div>`;
+    return;
+  }
+  QZ = { key:L.key, qs, i:0, picks:new Array(qs.length).fill(null), locked:new Array(qs.length).fill(false), finished:false };
+  qzPaint();
+}
+
+function qzIsRight(i){
+  const q = QZ.qs[i], p = QZ.picks[i];
+  if(q.type === "spell"){
+    if(p == null) return false;
+    const norm = s => String(s || "").toLowerCase().replace(/[^a-z']/g, "");
+    return norm(q.answer) === norm(p);
+  }
+  return p === q.answer;
+}
+
+function qzPaint(){
+  const body = document.getElementById("studyBody");
+  const Q = QZ, q = Q.qs[Q.i], n = Q.qs.length;
+  const locked = Q.locked[Q.i];
+  const pick = Q.picks[Q.i];
+  const isG = q.kind === "语法" || q.kind === "句子填空";
+  const answered = Q.locked.filter(Boolean).length;
+  const pct = Math.round((Q.i + 1) / n * 100);
+
+  const stemHtml = `<div class="qstem">${esc(q.stem).replace(/_{3,}/g, '<span class="bl">＿＿＿＿</span>')}
+      ${q.sub ? `<span class="hz">${esc(q.sub)}</span>` : ""}</div>`;
+
+  let answerHtml = "";
+  if(q.type === "spell"){
+    answerHtml = `<div class="spellwrap">
+        <input id="spellIn" autocomplete="off" autocapitalize="off" spellcheck="false"
+          placeholder="输入英文单词" value="${locked ? esc(q.answer) : ""}" ${locked ? "disabled" : ""} />
+      </div>
+      <div class="spelltip">${esc(q.tip || "")}</div>
+      ${locked ? "" : `<button class="btn" style="margin-top:12px" onclick="qzSpellSubmit()">确认作答</button>`}`;
+  }else{
+    const opts = (q.options || []).map((o, i) => {
+      let cls = "";
+      if(locked){
+        if(i === q.answer) cls = "correct";
+        else if(i === pick) cls = "wrong";
+      }else if(i === pick) cls = "sel";
+      return `<button class="qopt ${cls}" ${locked ? "disabled" : ""} onclick="qzPick(${i})">
+        <span class="k">${String.fromCharCode(65 + i)}</span><span>${esc(o)}</span></button>`;
+    }).join("");
+    answerHtml =
+      (q.type === "audio" ? `<button class="listenbtn" onclick="qzListen(this)">🔊 播放单词</button>` : "") +
+      `<div class="qopts">${opts}</div>`;
+  }
+
+  let fb = "";
+  if(locked){
+    const ok = qzIsRight(Q.i);
+    const right = q.type === "spell" ? q.answer : (q.options || [])[q.answer];
+    fb = `<div class="qfb show ${ok ? "ok" : "no"}">
+      ${ok ? "✅ 答对了！" : "❌ 答错了。"}正确答案：<b>${esc(right)}</b>
+      ${q.explain ? `<br>${esc(q.explain)}` : ""}</div>`;
+  }
+
+  const dots = Q.qs.map((x, i) => {
+    let c = "";
+    if(Q.locked[i]) c = qzIsRight(i) ? "ok" : "bad";
+    else if(i === Q.i) c = "cur";
+    return `<i class="${c}" title="第 ${i + 1} 题" onclick="qzGo(${i})" style="cursor:pointer"></i>`;
+  }).join("");
+
+  const last = Q.i === n - 1;
+
+  body.innerHTML = `
+    <div class="quizhead">
+      <div class="lab">第 <b>${Q.i + 1}</b> / ${n} 题</div>
+      <div class="qbar"><i style="width:${pct}%"></i></div>
+      <div class="lab">已作答 <b>${answered}</b> 题</div>
+    </div>
+    <div class="qcard">
+      <span class="qkind ${isG ? "g" : ""}">${esc(q.kind || "练习")}</span>
+      ${stemHtml}
+      ${answerHtml}
+      ${fb}
+      <div class="qnav">
+        <div class="dots">${dots}</div>
+        <button class="btn ghost small" onclick="qzGo(${Q.i - 1})" ${Q.i === 0 ? "disabled" : ""}>上一题</button>
+        ${last
+          ? `<button class="btn" onclick="qzFinish()" ${answered === n ? "" : "disabled"}>查看成绩</button>`
+          : `<button class="btn" onclick="qzGo(${Q.i + 1})">下一题</button>`}
+      </div>
+    </div>`;
+
+  const inp = document.getElementById("spellIn");
+  if(inp && !locked){
+    inp.focus();
+    inp.addEventListener("keydown", e => { if(e.key === "Enter") qzSpellSubmit(); });
+  }
+}
+
+function qzPick(i){
+  if(!QZ || QZ.locked[QZ.i]) return;
+  QZ.picks[QZ.i] = i;
+  QZ.locked[QZ.i] = true;
+  qzPaint();
+}
+
+function qzSpellSubmit(){
+  if(!QZ || QZ.locked[QZ.i]) return;
+  const el = document.getElementById("spellIn");
+  const v = (el && el.value || "").trim();
+  if(!v){ toast("先写下答案吧"); return; }
+  QZ.picks[QZ.i] = v;
+  QZ.locked[QZ.i] = true;
+  qzPaint();
+}
+
+function qzGo(i){
+  if(!QZ) return;
+  if(i < 0) i = 0;
+  if(i > QZ.qs.length - 1) i = QZ.qs.length - 1;
+  QZ.i = i;
+  qzPaint();
+}
+
+function qzListen(btn){
+  const q = QZ && QZ.qs[QZ.i];
+  if(!q) return;
+  if(btn){ btn.classList.add("on"); setTimeout(() => btn.classList.remove("on"), 900); }
+  speak(q.speak || q.answer || "");
+}
+
+async function qzFinish(){
+  if(!QZ) return;
+  const total = QZ.qs.length;
+  const right = QZ.qs.reduce((s, _, i) => s + (qzIsRight(i) ? 1 : 0), 0);
+  const score = Math.round(right / total * 100);
+  QZ.score = score;
+  QZ.finished = true;
+  qzResult(right, total, score);
+
+  await saveLessonProgress(score);
+
+  /* 本地进度缓存同步（分数只抬高不降低，与后端 GREATEST 一致） */
+  const L = state.lastLesson;
+  if(L && L.key){
+    const old = state.progress[L.key];
+    if(!old || (Number(old.score) || 0) < score){
+      state.progress[L.key] = { key:L.key, score, textbook:L.tb.name,
+        grade:String(L.g), theme:L.theme, date:new Date().toISOString().slice(0, 10) };
+    }
+  }
+  renderSidebar();
+  renderSteps();
+}
+
+function qzResult(right, total, score){
+  const body = document.getElementById("studyBody");
+  const L = state.lastLesson;
+  const list = unitsOf(L.tb.id, L.g);
+  const idx = list.findIndex(u => u.no === L.no && u.term === L.term);
+  const hasNext = idx >= 0 && idx < list.length - 1;
+
+  const judge = score >= 90 ? "掌握得很扎实，可以往下走了 🎉"
+    : score >= 75 ? "基本掌握，错题再过一遍就稳了 👍"
+    : score >= 60 ? "勉强及格，建议先回看语法讲解和例句 📖"
+    : "这块还不熟，建议从发音和语法重新过一遍 💪";
+
+  const wrong = QZ.qs.map((q, i) => ({ q, i })).filter(x => !qzIsRight(x.i));
+  const rows = wrong.map(x => {
+    const q = x.q;
+    const rightVal = q.type === "spell" ? q.answer : (q.options || [])[q.answer];
+    const mine = QZ.picks[x.i];
+    const mineTxt = mine == null ? "未作答"
+      : (q.type === "spell" ? mine : (q.options || [])[mine]);
+    const title = q.type === "audio" ? `听音选词（正确答案 ${esc(q.speak || "")}）` : esc(q.stem);
+    return `<div class="rvitem">
+      <span class="ic">✗</span>
+      <div>
+        <div class="qq">${x.i + 1}. ${title}</div>
+        <div class="aa">你的答案：${esc(mineTxt)} ｜ 正确答案：<b>${esc(rightVal)}</b>
+          ${q.explain ? `<br>${esc(q.explain)}` : ""}</div>
+      </div>
+    </div>`;
+  }).join("");
+
+  body.innerHTML = `
+    <div class="qcard">
+      <div class="scorehero">
+        <div class="big">${score}<small> 分</small></div>
+        <div class="txt">共 <b>${total}</b> 题，答对 <b>${right}</b> 题，答错 <b>${total - right}</b> 题<br>${judge}</div>
+      </div>
+      ${wrong.length ? `<div class="qreview">
+        <div style="font-weight:800;font-size:14px;margin-bottom:6px">错题回顾</div>${rows}
+      </div>` : `<div class="qreview" style="text-align:center;color:var(--green-d);font-weight:700">
+        全部答对，没有错题！</div>`}
+      <div class="qnav" style="margin-top:18px;justify-content:center">
+        <button class="btn ghost" onclick="renderQuiz()">再测一次</button>
+        ${hasNext ? `<button class="btn" onclick="state.sel.unit=${idx + 1};startLesson('pron')">下一个单元 →</button>` : ""}
+        <button class="btn ghost" onclick="goHome()">返回概览</button>
+      </div>
+    </div>`;
 }
 
 /* ---------- 发音学习 ---------- */
@@ -1166,10 +1853,13 @@ function renderGrammar(){
         </div>
       </div>
       <div class="quiz">
-        <div class="q">✍️ 随堂练习：${esc(gram.quiz.q)}</div>
+        <div class="q">✍️ 随堂小练习（1 题热身）：${esc(gram.quiz.q)}</div>
         ${opts}
         <div class="feedback" id="quizFb"></div>
-        <button class="btn block" id="quizSubmit" style="margin-top:12px">提交并看解析</button>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn" id="quizSubmit" style="flex:1;min-width:150px">提交并看解析</button>
+          <button class="btn alt" style="flex:1;min-width:150px" onclick="switchStudy('quiz')">去做单元测验（约 18 题）→</button>
+        </div>
       </div>
     </div>`;
   body.querySelectorAll(".choice").forEach(btn=>{
@@ -1185,6 +1875,15 @@ function renderGrammar(){
 
 /* 本册语法速查：列出当前年级所有单元的语法点，点击直接跳过去 */
 async function openGramList(){
+  if(!CUR_READY){
+    await goHome();
+    toast("先在左侧选一个单元，再查语法点");
+    return;
+  }
+  if(!unitsOf(state.sel.textbook, state.sel.grade).length){
+    toast("当前年级暂无单元");
+    return;
+  }
   const g=state.sel.grade;
   const tb=textbookById(state.sel.textbook);
   const list=unitsOf(tb.id, g);
@@ -1229,30 +1928,38 @@ function showQuizExplain(){
   choices.forEach((c,i)=>{ c.classList.remove("correct","wrong"); if(i===answer) c.classList.add("correct"); });
   const ok = quizPicked===answer;
   fb.className="feedback show "+(ok?"ok":"no");
-  fb.innerHTML=(ok?"🎉 回答正确！ ":"💡 正确答案已标绿。 ")+"<b>解析：</b>"+esc(explain);
-  saveLessonProgress(ok?100:60);
-  toast(ok?"太棒了，掌握得不错！":"已记录，复习一下解析会更好～");
+  fb.innerHTML=(ok?"🎉 回答正确！ ":"💡 正确答案已标绿。 ")+"<b>解析：</b>"+esc(explain)+
+    "<br><span style=\"font-size:12.5px\">这只是热身题，不计入成绩；做完「单元测验」才会记录分数。</span>";
+  toast(ok?"答对了，去单元测验拿正式分数吧":"看过解析后，去单元测验检验一下");
 }
 
+/* 只有单元测验才写入进度（随堂小练习不计分） */
 async function saveLessonProgress(score){
-  if(!state.user) return;
-  const {g,no,term,tb,theme}=state.lastLesson;
+  if(!state.user){ toast("登录后才会记录成绩"); return; }
+  const L = state.lastLesson;
+  if(!L) return;
+  const g=L.g, no=L.no, term=L.term, tb=L.tb;
+  const key = L.key || (tb.id+"_"+g+"_"+(term||0)+"_"+no);
   try{
     await api("/api/progress",{method:"POST",body:{
-      unit_key: tb.id+"_"+g+"_"+(term||0)+"_"+no,
+      unit_key: key,
       textbook: tb.name,
       grade: GRADES[g] ? GRADES[g].label : String(g),
-      theme: theme,
+      theme: L.theme,
       score: score
     }});
   }catch(e){
     console.warn("进度保存失败：", e.message);
+    toast("成绩保存失败，请检查网络");
   }
 }
 
 /* ===================== 屏幕：进度 ===================== */
 async function goProgress(){
+  navMark("navProgress");
+  state.view = "progress";
   renderTop();
+  setTitle("我的进度");
   const app=document.getElementById("app");
   if(!state.user){
     app.innerHTML=`<div class="card empty">请先登录后查看学习进度。<br><button class="btn" style="margin-top:12px" onclick="goAuth()">去登录</button></div>`;
@@ -1260,69 +1967,88 @@ async function goProgress(){
   }
   app.innerHTML=`<div class="card empty">正在加载学习进度…</div>`;
 
-  let items=[], totalUnits=0;
   try{
-    const [pd] = await Promise.all([api("/api/progress"), loadCurriculum()]);
-    items = pd.items || [];
-    totalUnits = unitsOf(state.sel.textbook, state.sel.grade).length || 6;
+    await loadCurriculum();
+    await loadProgress(true);
   }catch(e){
     app.innerHTML=`<div class="card empty">进度加载失败：${esc(e.message)}<br>
       <button class="btn" style="margin-top:12px" onclick="goProgress()">重试</button></div>`;
     return;
   }
+  renderSidebar();
 
-  const tb=textbookById(state.sel.textbook);
-  /* 只统计当前教材的进度，避免不同教材混在一起算完成度 */
-  const mine = items.filter(it => String(it.key||"").startsWith(tb.id+"_"));
-  const pool = mine.length ? mine : items;
+  const tb = textbookById(state.sel.textbook);
+  const all = CUR.units
+    .filter(u => u.textbook === tb.id)
+    .sort((a,b) => (a.grade - b.grade) || (a.term - b.term) || (a.no - b.no));
 
-  if(pool.length===0){
-    app.innerHTML=`<div class="card empty">还没有完成任何单元练习哦～<br>
-      当前选用的是《${esc(tb.name)}》${GRADES[state.sel.grade].label}，共 ${totalUnits} 个单元。
-      <br><button class="btn" style="margin-top:12px" onclick="goHome()">开始学习</button></div>`;
-    return;
-  }
+  const scored = all
+    .map(u => ({ u, st: unitState(u, { tb:tb.id, grade:u.grade }) }))
+    .filter(x => x.st.score !== null);
 
-  const avg = Math.round(pool.reduce((s,x)=>s+(Number(x.score)||0),0)/pool.length);
-  const best = pool.reduce((a,b)=> (Number(b.score)||0) > (Number(a.score)||0) ? b : a);
-  const worst = pool.reduce((a,b)=> (Number(b.score)||0) < (Number(a.score)||0) ? b : a);
-  const pct = Math.min(100, Math.round(pool.length / totalUnits * 100));
+  const avg = scored.length ? Math.round(scored.reduce((s,x) => s + x.st.score, 0) / scored.length) : 0;
+  const best = scored.length ? scored.reduce((a,b) => b.st.score > a.st.score ? b : a) : null;
+  const worst = scored.length ? scored.reduce((a,b) => b.st.score < a.st.score ? b : a) : null;
 
-  /* 按年级分组 */
-  const byGrade = {};
-  pool.forEach(it=>{
-    const g = it.grade || "其他";
-    (byGrade[g] = byGrade[g] || []).push(it);
-  });
+  const list = unitsOf(tb.id, state.sel.grade);
+  const gDone = list.filter(u => unitState(u).score !== null).length;
+  const pct = list.length ? Math.round(gDone / list.length * 100) : 0;
 
-  const groups = Object.keys(byGrade).map(g=>{
-    const rows = byGrade[g].slice().reverse().map(it=>`
+  const rows = list.map(u => {
+    const st = unitState(u);
+    let status, badge;
+    if(st.score !== null){
+      status = `已测验 · 更新于 ${esc((state.progress[st.key] || {}).date || "")}`;
+      const cls = st.score >= 80 ? "good" : (st.score >= 60 ? "mid" : "low");
+      badge = `<span class="scorebadge ${cls}">${st.score} 分</span>`;
+    }else if(st.visited){
+      status = "学习中，还没做单元测验";
+      badge = `<span class="scorebadge" style="background:#eef3ff;color:#3a7afe">学习中</span>`;
+    }else{
+      status = "还没开始";
+      badge = `<span class="scorebadge" style="background:#f1f4fa;color:#8b98b4">未开始</span>`;
+    }
+    const idx = list.indexOf(u);
+    return `<div class="progress-item" style="cursor:pointer" onclick="state.sel.unit=${idx};startLesson('${st.visited||st.score!==null?"quiz":"pron"}')">
+      <div>
+        <div class="u">${esc(unitLabel(u))}</div>
+        <div style="font-size:12px;color:var(--sub)">${status}</div>
+      </div>
+      ${badge}
+    </div>`;
+  }).join("");
+
+  const otherDone = scored.filter(x => x.u.grade !== state.sel.grade);
+  const otherBlock = otherDone.length ? `
+    <div class="ghead" style="margin-top:22px">其它年级的完成记录 <span class="cnt">${otherDone.length} 个</span></div>
+    ${otherDone.map(x => `
       <div class="progress-item">
         <div>
-          <div class="u">${esc(it.textbook)} · ${esc(it.theme)}</div>
-          <div style="font-size:12px;color:var(--sub)">更新于 ${esc(it.date)}</div>
+          <div class="u">${GRADES[x.u.grade] ? GRADES[x.u.grade].label : x.u.grade} · ${esc(unitLabel(x.u))}</div>
+          <div style="font-size:12px;color:var(--sub)">更新于 ${esc((state.progress[x.st.key] || {}).date || "")}</div>
         </div>
-        <span class="scorebadge ${Number(it.score)>=80?"good":(Number(it.score)>=60?"mid":"low")}">${it.score} 分</span>
-      </div>`).join("");
-    return `<div class="ghead">${esc(g)} <span class="cnt">${byGrade[g].length} 个单元</span></div>${rows}`;
-  }).join("");
+        <span class="scorebadge ${x.st.score >= 80 ? "good" : (x.st.score >= 60 ? "mid" : "low")}">${x.st.score} 分</span>
+      </div>`).join("")}` : "";
 
   app.innerHTML=`
   <div class="card">
     <h2 class="sec">我的学习进度 · ${esc(tb.name)}</h2>
     <div class="stat">
-      <div class="box"><div class="n">${pool.length}<span class="unit">/${totalUnits}</span></div><div class="l">已完成单元</div></div>
-      <div class="box"><div class="n">${avg}</div><div class="l">平均得分</div></div>
-      <div class="box"><div class="n">${best.score}</div><div class="l">最高分 · ${esc(best.theme||"")}</div></div>
-      <div class="box"><div class="n">${worst.score}</div><div class="l">待加强 · ${esc(worst.theme||"")}</div></div>
+      <div class="box"><div class="n">${scored.length}<span class="unit">/${all.length}</span></div><div class="l">已完成单元（全教材）</div></div>
+      <div class="box"><div class="n">${scored.length ? avg : "—"}</div><div class="l">平均得分</div></div>
+      <div class="box"><div class="n">${best ? best.st.score : "—"}</div><div class="l">最高分${best ? " · " + esc(best.u.title) : ""}</div></div>
+      <div class="box"><div class="n">${worst ? worst.st.score : "—"}</div><div class="l">待加强${worst ? " · " + esc(worst.u.title) : ""}</div></div>
     </div>
 
     <div class="barwrap">
-      <div class="barlabel"><span>本年级完成度</span><b>${pct}%</b></div>
+      <div class="barlabel"><span>${GRADES[state.sel.grade] ? GRADES[state.sel.grade].label : ""}完成度</span><b>${pct}%</b></div>
       <div class="pbar"><i style="width:${pct}%"></i></div>
     </div>
 
-    <div style="margin-top:18px">${groups}</div>
+    <div class="ghead">${GRADES[state.sel.grade] ? GRADES[state.sel.grade].label : ""}单元 <span class="cnt">${gDone}/${list.length} 已完成</span></div>
+    ${rows || `<div class="empty">该年级暂无单元</div>`}
+
+    ${otherBlock}
 
     <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn" onclick="goHome()">继续学习</button>
@@ -1813,13 +2539,20 @@ function aiVoice(){
 
 /* ===================== 启动 ===================== */
 async function boot(){
+  state.visited = loadVisited();
+  state.seen = loadSeen();
   if(location.protocol==="file:"){
     goAuth();
     setTimeout(()=>toast("请先启动后端：双击 启动服务器.bat，再访问 http://localhost:3000"),400);
     return;
   }
   state.user = await apiMe();
-  if(state.user){ goHome(); } else { goAuth(); }
+  if(state.user){
+    await loadProgress();
+    goHome();
+  } else {
+    goAuth();
+  }
 }
 boot();
 </script>
